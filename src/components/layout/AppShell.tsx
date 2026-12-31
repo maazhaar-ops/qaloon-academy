@@ -151,19 +151,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           }}
         >
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3 sm:px-6">
-            <div className="flex items-center gap-2 lg:hidden min-w-0">
-              <Link href="/" className="min-w-0">
+            <div className="flex items-center gap-2 lg:hidden shrink-0">
+              <Link href="/" className="sm:hidden shrink-0" aria-label="Qaloon Academy Home">
+                <QaloonLogo size="sm" showText={false} />
+              </Link>
+              <Link href="/" className="hidden sm:block shrink-0">
                 <QaloonLogo size="sm" />
               </Link>
             </div>
 
             {/* Global Scholarly View / Primary Only Toggle */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center shrink-0">
               <button
                 type="button"
                 onClick={toggleScholarlyMode}
                 title="Toggle inline [secondary faces] and scholarly footnotes across the app"
-                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold transition-colors cursor-pointer"
                 style={{
                   backgroundColor:
                     scholarlyMode === 'full'
@@ -183,22 +186,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <>
                     <Eye className="h-3.5 w-3.5 shrink-0" />
                     <span className="hidden sm:inline">Full Scholarly View</span>
-                    <span className="sm:hidden">[Brackets] On</span>
+                    <span className="sm:hidden">[Brackets]</span>
                   </>
                 ) : (
                   <>
                     <EyeOff className="h-3.5 w-3.5 shrink-0" />
                     <span className="hidden sm:inline">Primary Muqaddam Only</span>
-                    <span className="sm:hidden">Primary Only</span>
+                    <span className="sm:hidden">Primary</span>
                   </>
                 )}
               </button>
             </div>
 
             {/* Right Controls: Streak, XP, Quick Ref, Profile (mobile), Theme */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <div
-                className="hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold"
+                className="hidden sm:inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold"
                 style={{ backgroundColor: 'var(--bg-well)', color: 'var(--accent-amber)' }}
                 title="Current study streak"
               >
@@ -206,7 +209,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {streakDays}d
               </div>
               <div
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold"
                 style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
                 title="Total XP earned"
               >
