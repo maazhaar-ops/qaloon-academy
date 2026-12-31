@@ -4,10 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
-  Filter,
   Hash,
   Search,
-  Sparkles,
   Star,
 } from 'lucide-react';
 import {
@@ -116,61 +114,52 @@ export function FarshExplorerClient() {
   const displayedWords = filteredWords.slice(0, visibleCount);
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <section className="academy-card rounded-2xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-5">
+      {/* Clean Page Header */}
+      <header className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
-              style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
-            >
-              Complete 114-Surah Farsh Database
-            </span>
-            <h1 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: 'var(--ink-primary)' }}>
-              Farsh al-Huruf, Verse Counts &amp; 34 Tafarrudat
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm max-w-2xl leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              Search all <strong>{FARSH_ENTRIES.length.toLocaleString()}</strong> Shatibiyyah Farsh entries from Surah al-Fatihah to Surah an-Nas (verified from Dr. Damrah&apos;s <em>Al-Jisr al-Ma&apos;mun</em>), toggle dynamically between <strong>Kufi (6,236)</strong> and <strong>Madani I (6,214)</strong> ayah numbers, and explore all 34 unique readings &amp; 11 Sajdahs.
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald)]">
+              114 Surahs · {FARSH_ENTRIES.length.toLocaleString()} Shatibiyyah Entries
             </p>
+            <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink-primary)]">
+              Farsh al-Huruf &amp; Verse Counts
+            </h1>
           </div>
 
-          {/* Kufi vs Madani I Toggle */}
-          <div
-            className="rounded-xl border p-1.5 flex items-center gap-1 shrink-0"
-            style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)' }}
-          >
+          {/* Segmented Kufi / Madani I Toggle */}
+          <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] p-1 self-start sm:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setVerseNumbering('kufi')}
-              className="rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-              style={{
-                backgroundColor: verseNumbering === 'kufi' ? 'var(--accent-emerald)' : 'transparent',
-                color: verseNumbering === 'kufi' ? '#ffffff' : 'var(--ink-secondary)',
-              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                verseNumbering === 'kufi'
+                  ? 'bg-[var(--bg-surface)] text-[var(--accent-emerald)] shadow-xs'
+                  : 'text-[var(--ink-secondary)]'
+              }`}
             >
               Kufi ({VERSE_COUNTS_META.kufiTotal.toLocaleString()})
             </button>
             <button
               type="button"
               onClick={() => setVerseNumbering('madani1')}
-              className="rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-              style={{
-                backgroundColor: verseNumbering === 'madani1' ? 'var(--accent-emerald)' : 'transparent',
-                color: verseNumbering === 'madani1' ? '#ffffff' : 'var(--ink-secondary)',
-              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                verseNumbering === 'madani1'
+                  ? 'bg-[var(--bg-surface)] text-[var(--accent-emerald)] shadow-xs'
+                  : 'text-[var(--ink-secondary)]'
+              }`}
             >
               Madani I ({VERSE_COUNTS_META.madani1Total.toLocaleString()})
             </button>
           </div>
         </div>
 
-        {/* Sub-Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+        {/* Clean Segmented Sub-Tabs */}
+        <div className="inline-flex flex-wrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] p-1 gap-0.5">
           {[
-            { id: 'words', label: `114-Surah Comparator (${FARSH_ENTRIES.length})`, icon: BookOpen },
-            { id: 'verse_counts', label: `Kufi vs. Madani I (${VERSE_COUNTS_META.diffs.length} Diffs)`, icon: Hash },
-            { id: 'tafarrudat', label: `34 Tafarrudat & 11 Sajdahs`, icon: Star },
+            { id: 'words', label: '114-Surah Farsh', icon: BookOpen },
+            { id: 'verse_counts', label: `Kufi vs. Madani I (${VERSE_COUNTS_META.diffs.length})`, icon: Hash },
+            { id: 'tafarrudat', label: '34 Tafarrudat & 11 Sajdahs', icon: Star },
           ].map((t) => {
             const Icon = t.icon;
             const active = subTab === t.id;
@@ -179,11 +168,11 @@ export function FarshExplorerClient() {
                 key={t.id}
                 type="button"
                 onClick={() => setSubTab(t.id as 'words' | 'verse_counts' | 'tafarrudat')}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: active ? 'var(--accent-emerald)' : 'var(--bg-well)',
-                  color: active ? '#ffffff' : 'var(--ink-secondary)',
-                }}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? 'bg-[var(--bg-surface)] text-[var(--accent-emerald)] shadow-xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {t.label}
@@ -191,19 +180,16 @@ export function FarshExplorerClient() {
             );
           })}
         </div>
-      </section>
+      </header>
 
-      {/* TAB 1: 114-SURAH FARSH COMPARATOR */}
+      {/* TAB 1: 114-SURAH FARSH */}
       {subTab === 'words' && (
         <div className="space-y-4">
-          {/* Search & Filters */}
+          {/* Compact Single-Card Filter Bar */}
           <div className="academy-card rounded-2xl p-4 space-y-3">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="relative md:col-span-1">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4"
-                  style={{ color: 'var(--ink-muted)' }}
-                />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-muted)]" />
                 <input
                   type="search"
                   value={search}
@@ -211,13 +197,8 @@ export function FarshExplorerClient() {
                     setSearch(e.target.value);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  placeholder="Search Arabic, Surah, 2:186..."
-                  className="w-full rounded-xl border py-2 pl-9 pr-3 text-sm outline-none"
-                  style={{
-                    backgroundColor: 'var(--bg-well)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--ink-primary)',
-                  }}
+                  placeholder="Search Arabic (e.g. التوراة) or 2:186..."
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] py-2 pl-9 pr-3 text-xs sm:text-sm text-[var(--ink-primary)] outline-none"
                 />
               </div>
 
@@ -228,14 +209,9 @@ export function FarshExplorerClient() {
                   setVisibleCount(PAGE_SIZE);
                 }}
                 aria-label="Filter by Surah"
-                className="rounded-xl border px-3 py-2 text-sm outline-none"
-                style={{
-                  backgroundColor: 'var(--bg-well)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-2 text-xs sm:text-sm text-[var(--ink-primary)] outline-none"
               >
-                <option value={0}>All 114 Surahs ({FARSH_ENTRIES.length} entries)</option>
+                <option value={0}>All 114 Surahs ({FARSH_ENTRIES.length})</option>
                 {FARSH_SURAHS.map((s) => (
                   <option key={s.surahNumber} value={s.surahNumber}>
                     {s.surahNumber}. {s.nameEn} ({s.nameAr}) — {s.farshCount}
@@ -250,12 +226,7 @@ export function FarshExplorerClient() {
                   setVisibleCount(PAGE_SIZE);
                 }}
                 aria-label="Filter by rule category"
-                className="rounded-xl border px-3 py-2 text-sm outline-none"
-                style={{
-                  backgroundColor: 'var(--bg-well)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-2 text-xs sm:text-sm text-[var(--ink-primary)] outline-none"
               >
                 {Object.entries(CATEGORY_LABELS).map(([k, lbl]) => (
                   <option key={k} value={k}>
@@ -265,71 +236,53 @@ export function FarshExplorerClient() {
               </select>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                  <Filter className="h-3.5 w-3.5" /> Filters:
-                </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-3">
                 {[
-                  { label: 'Khulf (2+ Faces) Only', active: khulfOnly, toggle: () => setKhulfOnly((v) => !v) },
-                  { label: 'Tafarrudat Only', active: tafarrudOnly, toggle: () => setTafarrudOnly((v) => !v) },
-                  { label: `Bookmarked (${bookmarkedFarshIds.length})`, active: bookmarkedOnly, toggle: () => setBookmarkedOnly((v) => !v) },
-                ].map((chip) => (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    onClick={() => {
-                      chip.toggle();
-                      setVisibleCount(PAGE_SIZE);
-                    }}
-                    className="rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer"
-                    style={{
-                      backgroundColor: chip.active ? 'var(--accent-amber-soft)' : 'var(--bg-well)',
-                      color: chip.active ? 'var(--accent-amber)' : 'var(--ink-secondary)',
-                      border: `1px solid ${chip.active ? 'var(--accent-amber-border)' : 'var(--border-subtle)'}`,
-                    }}
-                  >
-                    {chip.label}
-                  </button>
+                  { label: 'Khulf only', active: khulfOnly, toggle: () => setKhulfOnly((v) => !v) },
+                  { label: 'Tafarrudat only', active: tafarrudOnly, toggle: () => setTafarrudOnly((v) => !v) },
+                  { label: `Saved (${bookmarkedFarshIds.length})`, active: bookmarkedOnly, toggle: () => setBookmarkedOnly((v) => !v) },
+                ].map((opt) => (
+                  <label key={opt.label} className="inline-flex items-center gap-1.5 cursor-pointer font-medium text-[var(--ink-secondary)]">
+                    <input
+                      type="checkbox"
+                      checked={opt.active}
+                      onChange={() => {
+                        opt.toggle();
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className="accent-[var(--accent-emerald)]"
+                    />
+                    <span>{opt.label}</span>
+                  </label>
                 ))}
               </div>
-              <div className="text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                Showing {displayedWords.length} of {filteredWords.length} matches
-              </div>
+              <span className="font-medium text-[var(--ink-muted)]">
+                Showing {displayedWords.length} of {filteredWords.length}
+              </span>
             </div>
           </div>
 
-          {/* Active Surah Zero-Khilaf Banner (if applicable) */}
           {activeSurahMeta && (
-            <div
-              className="rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"
-              style={{ backgroundColor: 'var(--accent-emerald-soft)', borderColor: 'var(--accent-emerald-border)' }}
-            >
-              <div>
-                <strong style={{ color: 'var(--accent-emerald)' }}>
-                  Surah {activeSurahMeta.surahNumber}: {activeSurahMeta.nameEn} ({activeSurahMeta.nameAr})
-                </strong>{' '}
-                <span style={{ color: 'var(--ink-secondary)' }}>
-                  — Kufi: {activeSurahMeta.kufiCount} ayahs · Madani I: {activeSurahMeta.madani1Count} ayahs · {activeSurahMeta.farshCount} Farsh entries
-                </span>
-              </div>
-              {activeSurahMeta.hasNoKhilaf && (
-                <span className="font-bold" style={{ color: 'var(--accent-emerald)' }}>
-                  No word-specific Farsh differences from Hafs (Usul rules only!)
-                </span>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--accent-emerald-soft)] px-4 py-2.5 text-xs">
+              <span className="font-bold text-[var(--accent-emerald)]">
+                Surah {activeSurahMeta.surahNumber}: {activeSurahMeta.nameEn} ({activeSurahMeta.nameAr})
+              </span>
+              <span className="text-[var(--ink-secondary)]">
+                Kufi: {activeSurahMeta.kufiCount} · Madani I: {activeSurahMeta.madani1Count} · {activeSurahMeta.farshCount} Farsh entries
+              </span>
             </div>
           )}
 
-          {/* Entries Grid */}
+          {/* Clean Hairline List Container (Replaces 40 Double-Nested Cards!) */}
           {displayedWords.length === 0 ? (
-            <div className="academy-card rounded-2xl p-8 text-center text-sm" style={{ color: 'var(--ink-secondary)' }}>
+            <div className="academy-card rounded-2xl p-8 text-center text-sm text-[var(--ink-secondary)]">
               {activeSurahMeta?.hasNoKhilaf
-                ? `Surah ${activeSurahMeta.nameEn} has zero word-specific Farsh differences from Hafs — only Qaloon's general Usul (such as Mim al-Jam' and Madd Munfasil) apply.`
+                ? `Surah ${activeSurahMeta.nameEn} has no word-specific Farsh differences from Hafs — only Qaloon's general Usul apply.`
                 : 'No Farsh entries match your current filters.'}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="academy-card divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl">
               {displayedWords.map((entry) => {
                 const isSaved = bookmarkedFarshIds.includes(entry.id);
                 const primaryAyah = verseNumbering === 'kufi' ? entry.ayahKufi : entry.ayahMadani1;
@@ -337,91 +290,40 @@ export function FarshExplorerClient() {
                 const ayahDiffers = entry.ayahKufi !== entry.ayahMadani1;
 
                 return (
-                  <article key={entry.id} className="academy-card rounded-2xl p-4 flex flex-col justify-between gap-2.5">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className="rounded-lg px-2 py-0.5 text-[11px] font-bold"
-                            style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
-                          >
-                            {entry.surahNameEn} {entry.surahNumber}:{primaryAyah}
+                  <div
+                    key={entry.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 sm:px-5 transition hover:bg-[var(--bg-well)]/35"
+                  >
+                    {/* Left: Surah/Ayah + Arabic Explanation & English */}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-bold text-[var(--ink-primary)]">
+                          {entry.surahNameEn} {entry.surahNumber}:{primaryAyah}
+                        </span>
+                        {ayahDiffers && (
+                          <span className="text-[11px] text-[var(--ink-muted)]">
+                            ({verseNumbering === 'kufi' ? `Madani I: ${altAyah}` : `Kufi: ${altAyah}`})
                           </span>
-                          {ayahDiffers && (
-                            <span
-                              className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
-                              style={{ backgroundColor: 'var(--accent-sky-soft)', color: 'var(--accent-sky)' }}
-                              title="Corresponding verse number in the other counting system"
-                            >
-                              {verseNumbering === 'kufi' ? `Madani I: ${altAyah}` : `Kufi: ${altAyah}`}
-                            </span>
-                          )}
-                          {entry.isKhulf && (
-                            <span
-                              className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-                              style={{ backgroundColor: 'var(--bracket-bg)', color: 'var(--bracket-ink)' }}
-                            >
-                              Khulf
-                            </span>
-                          )}
-                          {entry.isTafarrud && (
-                            <span
-                              className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-                              style={{ backgroundColor: 'var(--accent-purple-soft)', color: 'var(--accent-purple)' }}
-                            >
-                              Tafarrud
-                            </span>
-                          )}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleBookmarkFarsh(entry.id)}
-                          aria-label={isSaved ? 'Remove Farsh bookmark' : 'Bookmark Farsh entry'}
-                          className="rounded-lg p-1 cursor-pointer"
-                          style={{
-                            color: isSaved ? 'var(--accent-amber)' : 'var(--ink-muted)',
-                            backgroundColor: isSaved ? 'var(--accent-amber-soft)' : 'transparent',
-                          }}
-                        >
-                          <Bookmark className={cn('h-4 w-4', isSaved && 'fill-current')} />
-                        </button>
-                      </div>
-
-                      {/* Side-by-Side Hafs vs Qaloon Arabic */}
-                      <div className="mt-2.5 grid grid-cols-2 gap-2">
-                        <div
-                          className="rounded-xl border p-2.5 text-center"
-                          style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)' }}
-                        >
-                          <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-                            Hafs
-                          </div>
-                          <div dir="rtl" className="mt-1 font-arabic-uthmani text-xl" style={{ color: 'var(--ink-secondary)' }}>
-                            {entry.hafsAr}
-                          </div>
-                        </div>
-                        <div
-                          className="rounded-xl border p-2.5 text-center"
-                          style={{ backgroundColor: 'var(--accent-emerald-soft)', borderColor: 'var(--accent-emerald-border)' }}
-                        >
-                          <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-emerald)' }}>
-                            Qaloon
-                          </div>
-                          <div dir="rtl" className="mt-1 font-arabic-uthmani text-xl" style={{ color: 'var(--ink-primary)' }}>
-                            {entry.qaloonAr}
-                          </div>
-                        </div>
+                        )}
+                        {entry.isKhulf && (
+                          <span className="text-[10.5px] font-bold text-[var(--bracket-ink)]">
+                            · Khulf
+                          </span>
+                        )}
+                        {entry.isTafarrud && (
+                          <span className="text-[10.5px] font-bold text-[var(--accent-emerald)]">
+                            · Tafarrud
+                          </span>
+                        )}
                       </div>
 
                       <p
                         dir="rtl"
-                        className="mt-2 text-right font-arabic-classical text-sm leading-relaxed"
-                        style={{ color: 'var(--ink-primary)' }}
+                        className="text-right sm:text-left font-arabic-classical text-sm text-[var(--ink-primary)]"
                       >
                         {entry.explanationAr}
                       </p>
-                      <div className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                      <div className="text-xs leading-relaxed text-[var(--ink-secondary)]">
                         {entry.explanationEn}
                         <SecondaryBracketPill textEn={entry.secondaryBracketEn} />
                         {scholarlyMode === 'full' &&
@@ -430,23 +332,54 @@ export function FarshExplorerClient() {
                           ))}
                       </div>
                     </div>
-                  </article>
+
+                    {/* Right: Crisp Side-by-Side Hafs → Qaloon Strip + Bookmark */}
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <div
+                        dir="rtl"
+                        className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--bg-well)]/80 px-3.5 py-1.5"
+                      >
+                        <div className="text-center">
+                          <div dir="ltr" className="text-[9px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                            Hafs
+                          </div>
+                          <div className="font-arabic-uthmani text-lg text-[var(--ink-secondary)]">
+                            {entry.hafsAr}
+                          </div>
+                        </div>
+                        <span className="text-xs text-[var(--ink-muted)]">←</span>
+                        <div className="text-center">
+                          <div dir="ltr" className="text-[9px] font-bold uppercase tracking-wider text-[var(--accent-emerald)]">
+                            Qaloon
+                          </div>
+                          <div className="font-arabic-uthmani text-lg text-[var(--accent-emerald)]">
+                            {entry.qaloonAr}
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmarkFarsh(entry.id)}
+                        aria-label={isSaved ? 'Remove Farsh bookmark' : 'Bookmark Farsh entry'}
+                        className="rounded-lg p-1.5 text-[var(--ink-muted)] hover:bg-[var(--bg-well)] cursor-pointer"
+                        style={isSaved ? { color: 'var(--accent-amber)' } : undefined}
+                      >
+                        <Bookmark className={cn('h-4 w-4', isSaved && 'fill-current')} />
+                      </button>
+                    </div>
+                  </div>
                 );
               })}
             </div>
           )}
 
           {visibleCount < filteredWords.length && (
-            <div className="flex justify-center pt-2">
+            <div className="flex justify-center pt-1">
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="rounded-xl border px-5 py-2.5 text-xs font-bold cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--ink-primary)',
-                }}
+                className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2 text-xs font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-well)] cursor-pointer"
               >
                 Load More ({filteredWords.length - visibleCount} remaining)
               </button>
@@ -457,202 +390,165 @@ export function FarshExplorerClient() {
 
       {/* TAB 2: KUFI VS MADANI I (136 DIFFS) */}
       {subTab === 'verse_counts' && (
-        <div className="space-y-4">
-          <div className="academy-card rounded-2xl p-4 sm:p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base sm:text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
-                  All {VERSE_COUNTS_META.diffs.length} Verse-Head Differences: Kufi (6,236) vs. Madani I (6,214)
-                </h2>
-                <p className="text-xs leading-relaxed mt-0.5" style={{ color: 'var(--ink-secondary)' }}>
-                  Narrated from Imam Nafi&apos; via Abu Ja&apos;far (Al-&apos;Add al-Madani al-Awwal, 6,214 ayahs). Note: Dr. al-Qasim&apos;s Qaloon tables use Madani II (Al-Madani al-Akhir, also 6,214 ayahs, differing slightly at a handful of internal breaks).
-                </p>
-              </div>
-              <FootnoteBadge footnoteId="fn-madani-verse-counts" indexNumber={1} />
+        <div className="academy-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-base font-extrabold text-[var(--ink-primary)]">
+                All {VERSE_COUNTS_META.diffs.length} Verse-Head Differences (Kufi 6,236 vs. Madani I 6,214)
+              </h2>
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                Narrated from Imam Nafi&apos; via Abu Ja&apos;far (Al-&apos;Add al-Madani al-Awwal).
+              </p>
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              <input
-                type="search"
-                value={vcSearch}
-                onChange={(e) => setVcSearch(e.target.value)}
-                placeholder="Filter by Surah or Arabic verse head..."
-                className="flex-1 min-w-[200px] rounded-xl border px-3 py-2 text-xs sm:text-sm outline-none"
-                style={{
-                  backgroundColor: 'var(--bg-well)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
-              />
-              {[
-                { id: 'all', label: `All (${VERSE_COUNTS_META.diffs.length})` },
-                { id: 'kufi_only', label: 'Counted by Kufi Only' },
-                { id: 'madani1_only', label: 'Counted by Madani I Only' },
-              ].map((btn) => (
-                <button
-                  key={btn.id}
-                  type="button"
-                  onClick={() => setVcFilter(btn.id as 'all' | 'kufi_only' | 'madani1_only')}
-                  className="rounded-xl px-3 py-2 text-xs font-bold cursor-pointer"
-                  style={{
-                    backgroundColor: vcFilter === btn.id ? 'var(--accent-emerald)' : 'var(--bg-well)',
-                    color: vcFilter === btn.id ? '#ffffff' : 'var(--ink-secondary)',
-                  }}
-                >
-                  {btn.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr style={{ backgroundColor: 'var(--bg-well)', color: 'var(--ink-secondary)' }}>
-                    <th className="px-3 py-2.5 font-bold">Surah</th>
-                    <th className="px-3 py-2.5 font-bold text-right">Verse Head (رأس الآية)</th>
-                    <th className="px-3 py-2.5 font-bold">Counted By</th>
-                    <th className="px-3 py-2.5 font-bold">Ayah #</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-                  {filteredDiffs.map((d) => (
-                    <tr key={d.id} style={{ backgroundColor: 'var(--bg-surface)' }}>
-                      <td className="px-3 py-2.5 font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                        {d.surahNumber}. {d.surahNameEn}
-                      </td>
-                      <td dir="rtl" className="px-3 py-2.5 text-right font-arabic-uthmani text-base" style={{ color: 'var(--ink-primary)' }}>
-                        {d.verseHeadAr}
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <span
-                          className="rounded-full px-2 py-0.5 text-[11px] font-bold"
-                          style={{
-                            backgroundColor:
-                              d.countedBy === 'madani1_only'
-                                ? 'var(--accent-emerald-soft)'
-                                : 'var(--accent-amber-soft)',
-                            color:
-                              d.countedBy === 'madani1_only'
-                                ? 'var(--accent-emerald)'
-                                : 'var(--accent-amber)',
-                          }}
-                        >
-                          {d.countedBy === 'madani1_only' ? 'Madani I Only' : 'Kufi Only'}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2.5 font-mono text-[11px]" style={{ color: 'var(--ink-secondary)' }}>
-                        {d.kufiNumber ? `Kufi #${d.kufiNumber}` : ''}
-                        {d.madani1Number ? `Madani I #${d.madani1Number}` : ''}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <FootnoteListSection footnoteIds={['fn-madani-verse-counts']} defaultOpen />
+            <FootnoteBadge footnoteId="fn-madani-verse-counts" indexNumber={1} />
           </div>
+
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="search"
+              value={vcSearch}
+              onChange={(e) => setVcSearch(e.target.value)}
+              placeholder="Filter by Surah or Arabic verse head..."
+              className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-2 text-xs sm:text-sm text-[var(--ink-primary)] outline-none"
+            />
+            <select
+              value={vcFilter}
+              onChange={(e) => setVcFilter(e.target.value as 'all' | 'kufi_only' | 'madani1_only')}
+              aria-label="Filter verse count school"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)] outline-none"
+            >
+              <option value="all">All ({VERSE_COUNTS_META.diffs.length})</option>
+              <option value="kufi_only">Counted by Kufi Only</option>
+              <option value="madani1_only">Counted by Madani I Only</option>
+            </select>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="bg-[var(--bg-well)] text-[var(--ink-muted)]">
+                  <th className="px-3 py-2 font-bold">Surah</th>
+                  <th className="px-3 py-2 font-bold text-right">Verse Head</th>
+                  <th className="px-3 py-2 font-bold">Counted By</th>
+                  <th className="px-3 py-2 font-bold">Ayah #</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                {filteredDiffs.map((d) => (
+                  <tr key={d.id}>
+                    <td className="px-3 py-2.5 font-semibold text-[var(--ink-primary)]">
+                      {d.surahNumber}. {d.surahNameEn}
+                    </td>
+                    <td dir="rtl" className="px-3 py-2.5 text-right font-arabic-uthmani text-base text-[var(--ink-primary)]">
+                      {d.verseHeadAr}
+                    </td>
+                    <td className="px-3 py-2.5 font-bold">
+                      <span
+                        className={
+                          d.countedBy === 'madani1_only'
+                            ? 'text-[var(--accent-emerald)]'
+                            : 'text-[var(--accent-amber)]'
+                        }
+                      >
+                        {d.countedBy === 'madani1_only' ? 'Madani I Only' : 'Kufi Only'}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                      {d.kufiNumber ? `Kufi #${d.kufiNumber}` : ''}
+                      {d.madani1Number ? `Madani I #${d.madani1Number}` : ''}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <FootnoteListSection footnoteIds={['fn-madani-verse-counts']} />
         </div>
       )}
 
       {/* TAB 3: 34 TAFARRUDAT & 11 SAJDAHS */}
       {subTab === 'tafarrudat' && (
         <div className="space-y-6">
-          <section className="academy-card rounded-2xl p-5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5" style={{ color: 'var(--accent-purple)' }} />
-              <h2 className="text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+          <section className="academy-card overflow-hidden rounded-2xl">
+            <div className="border-b border-[var(--border-subtle)] p-5">
+              <h2 className="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">
                 The {TAFARRUDAT_34.length} Unique Readings (Tafarrudat) of Imam Nafi&apos; &amp; Qaloon
               </h2>
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                Readings unique among the Seven canonical Imams (Dr. Damrah, pp. 255–257).
+              </p>
             </div>
-            <p className="mt-1 text-xs sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
-              Readings where Imam Nafi&apos;—or Imam Qaloon specifically—stands uniquely apart among the Seven canonical reciters (from Dr. Damrah&apos;s appendix, pp. 255–257).
-            </p>
 
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="divide-y divide-[var(--border-subtle)]">
               {TAFARRUDAT_34.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border p-3.5"
-                  style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold"
-                        style={{ backgroundColor: 'var(--accent-purple-soft)', color: 'var(--accent-purple)' }}
-                      >
-                        {idx + 1}
-                      </span>
-                      <span className="text-xs font-bold" style={{ color: 'var(--ink-primary)' }}>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-mono font-bold text-[var(--ink-muted)]">#{idx + 1}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">
                         {item.surahLabelAr} · {item.ayahRef}
                       </span>
+                      <span
+                        className={`text-[10.5px] font-bold ${
+                          item.attributableTo === 'qaloon'
+                            ? 'text-[var(--accent-amber)]'
+                            : 'text-[var(--accent-emerald)]'
+                        }`}
+                      >
+                        · {item.attributableTo === 'qaloon' ? 'Qaloon Alone' : 'Imam Nafi\''}
+                      </span>
                     </div>
-                    <span
-                      className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase"
-                      style={{
-                        backgroundColor:
-                          item.attributableTo === 'qaloon'
-                            ? 'var(--accent-amber-soft)'
-                            : 'var(--accent-emerald-soft)',
-                        color:
-                          item.attributableTo === 'qaloon'
-                            ? 'var(--accent-amber)'
-                            : 'var(--accent-emerald)',
-                      }}
-                    >
-                      {item.attributableTo === 'qaloon' ? 'Qaloon Alone' : 'Imam Nafi\''}
-                    </span>
+                    <p dir="rtl" className="text-right sm:text-left font-arabic-classical text-sm text-[var(--ink-primary)]">
+                      {item.explanationAr}
+                    </p>
+                    <p className="text-xs text-[var(--ink-secondary)]">
+                      {item.explanationEn}
+                      <SecondaryBracketPill textEn={item.secondaryBracketEn} />
+                    </p>
                   </div>
                   <div
                     dir="rtl"
-                    className="mt-2 rounded-lg px-3 py-1.5 text-right font-arabic-uthmani text-xl"
-                    style={{ backgroundColor: 'var(--bg-well)', color: 'var(--accent-emerald)' }}
+                    className="shrink-0 rounded-xl bg-[var(--bg-well)] px-3.5 py-1.5 font-arabic-uthmani text-xl text-[var(--accent-emerald)] self-end sm:self-center"
                   >
                     {item.wordAr}
                   </div>
-                  <p dir="rtl" className="mt-2 text-right font-arabic-classical text-sm" style={{ color: 'var(--ink-primary)' }}>
-                    {item.explanationAr}
-                  </p>
-                  <p className="mt-1 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                    {item.explanationEn}
-                    <SecondaryBracketPill textEn={item.secondaryBracketEn} />
-                  </p>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="academy-card rounded-2xl p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
-                The 11 Prostration Verses (Sajdat at-Tilawah) in Qaloon&apos;s Mushaf
+          <section className="academy-card rounded-2xl p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">
+                The 11 Prostration Verses (Sajdat at-Tilawah)
               </h2>
               <FootnoteBadge footnoteId="fn-sajdahs-11" indexNumber={1} />
             </div>
-            <p className="mt-1 text-xs sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
-              Following the Madinan tradition, printed Qaloon Mushafs mark 11 Sajdahs (omitting Al-Hajj 2nd, An-Najm, Al-Inshiqaq, and Al-&apos;Alaq).
-            </p>
-            <div className="mt-4 overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr style={{ backgroundColor: 'var(--bg-well)', color: 'var(--ink-secondary)' }}>
+                  <tr className="bg-[var(--bg-well)] text-[var(--ink-muted)]">
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">Surah</th>
-                    <th className="px-3 py-2">Kufi Ayah</th>
-                    <th className="px-3 py-2">Madani I Ayah</th>
+                    <th className="px-3 py-2">Kufi</th>
+                    <th className="px-3 py-2">Madani I</th>
                     <th className="px-3 py-2">Note</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
                   {QALOON_SAJDAHS_11.map((s) => (
-                    <tr key={s.order} style={{ backgroundColor: 'var(--bg-surface)' }}>
-                      <td className="px-3 py-2 font-bold" style={{ color: 'var(--accent-emerald)' }}>{s.order}</td>
-                      <td className="px-3 py-2 font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                        {s.surahNameEn} <span className="font-arabic-classical opacity-75">({s.surahNameAr})</span>
+                    <tr key={s.order}>
+                      <td className="px-3 py-2 font-bold text-[var(--accent-emerald)]">{s.order}</td>
+                      <td className="px-3 py-2 font-semibold text-[var(--ink-primary)]">
+                        {s.surahNameEn}{' '}
+                        <span className="font-arabic-classical text-[var(--ink-muted)]">({s.surahNameAr})</span>
                       </td>
                       <td className="px-3 py-2 font-mono">{s.surahNumber}:{s.ayahKufi}</td>
                       <td className="px-3 py-2 font-mono">{s.surahNumber}:{s.ayahMadani1}</td>
-                      <td className="px-3 py-2" style={{ color: 'var(--ink-secondary)' }}>{s.noteEn}</td>
+                      <td className="px-3 py-2 text-[var(--ink-secondary)]">{s.noteEn}</td>
                     </tr>
                   ))}
                 </tbody>

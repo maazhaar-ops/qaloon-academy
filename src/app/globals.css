@@ -13,85 +13,85 @@
 html[data-theme="light"] {
   --bg-canvas: #faf8f3;
   --bg-surface: #ffffff;
-  --bg-well: #f2eee4;
+  --bg-well: #f4f0e6;
   --bg-elevated: #fdfcf9;
-  --ink-primary: #1c1e21;
-  --ink-secondary: #4e545c;
-  --ink-muted: #767d85;
-  --border-subtle: #e5dfd1;
-  --border-strong: #d0c6b0;
+  --ink-primary: #1a1d20;
+  --ink-secondary: #4c535b;
+  --ink-muted: #747c85;
+  --border-subtle: #e7e1d4;
+  --border-strong: #d3c9b5;
 
   --accent-emerald: #1b5e4a;
   --accent-emerald-hover: #144939;
-  --accent-emerald-soft: rgba(27, 94, 74, 0.11);
-  --accent-emerald-border: rgba(27, 94, 74, 0.34);
+  --accent-emerald-soft: rgba(27, 94, 74, 0.09);
+  --accent-emerald-border: rgba(27, 94, 74, 0.28);
 
-  --accent-amber: #b8860b;
-  --accent-amber-hover: #966b06;
-  --accent-amber-soft: rgba(184, 134, 11, 0.13);
-  --accent-amber-border: rgba(184, 134, 11, 0.42);
+  --accent-amber: #a8790a;
+  --accent-amber-hover: #8a6205;
+  --accent-amber-soft: rgba(168, 121, 10, 0.10);
+  --accent-amber-border: rgba(168, 121, 10, 0.32);
 
   --accent-rose: #be123c;
-  --accent-rose-soft: rgba(190, 18, 60, 0.11);
-  --accent-rose-border: rgba(190, 18, 60, 0.35);
+  --accent-rose-soft: rgba(190, 18, 60, 0.09);
+  --accent-rose-border: rgba(190, 18, 60, 0.28);
 
   --accent-sky: #0369a1;
-  --accent-sky-soft: rgba(3, 105, 161, 0.11);
-  --accent-sky-border: rgba(3, 105, 161, 0.35);
+  --accent-sky-soft: rgba(3, 105, 161, 0.09);
+  --accent-sky-border: rgba(3, 105, 161, 0.28);
 
   --accent-purple: #6d28d9;
-  --accent-purple-soft: rgba(109, 40, 217, 0.11);
-  --accent-purple-border: rgba(109, 40, 217, 0.35);
+  --accent-purple-soft: rgba(109, 40, 217, 0.09);
+  --accent-purple-border: rgba(109, 40, 217, 0.28);
 
-  --bracket-bg: rgba(184, 134, 11, 0.10);
-  --bracket-border: rgba(184, 134, 11, 0.36);
-  --bracket-ink: #8a6205;
+  --bracket-bg: rgba(168, 121, 10, 0.09);
+  --bracket-border: rgba(168, 121, 10, 0.24);
+  --bracket-ink: #845d04;
   --footnote-ink: #1b5e4a;
 
-  --shadow-card: 0 1px 2px rgba(28, 30, 33, 0.03), 0 8px 24px rgba(72, 58, 32, 0.045);
-  --shadow-elevated: 0 12px 36px rgba(28, 30, 33, 0.11), 0 2px 6px rgba(28, 30, 33, 0.04);
+  --shadow-card: 0 1px 2px rgba(28, 30, 33, 0.03), 0 4px 16px rgba(72, 58, 32, 0.035);
+  --shadow-elevated: 0 12px 32px rgba(28, 30, 33, 0.10), 0 2px 6px rgba(28, 30, 33, 0.04);
 }
 
 html[data-theme="dark"] {
   --bg-canvas: #0d1115;
-  --bg-surface: #151c22;
-  --bg-well: #1d262e;
-  --bg-elevated: #1a2229;
-  --ink-primary: #f5f2eb;
-  --ink-secondary: #b4bec7;
-  --ink-muted: #828f99;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --bg-surface: #141b21;
+  --bg-well: #1b242c;
+  --bg-elevated: #182028;
+  --ink-primary: #f4f1ea;
+  --ink-secondary: #aeb9c3;
+  --ink-muted: #7f8c97;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
   --accent-emerald: #3db38e;
   --accent-emerald-hover: #52c6a1;
-  --accent-emerald-soft: rgba(61, 179, 142, 0.16);
-  --accent-emerald-border: rgba(61, 179, 142, 0.42);
+  --accent-emerald-soft: rgba(61, 179, 142, 0.14);
+  --accent-emerald-border: rgba(61, 179, 142, 0.36);
 
   --accent-amber: #e2b147;
   --accent-amber-hover: #efc463;
-  --accent-amber-soft: rgba(226, 177, 71, 0.16);
-  --accent-amber-border: rgba(226, 177, 71, 0.48);
+  --accent-amber-soft: rgba(226, 177, 71, 0.13);
+  --accent-amber-border: rgba(226, 177, 71, 0.36);
 
   --accent-rose: #fb7185;
-  --accent-rose-soft: rgba(251, 113, 133, 0.15);
-  --accent-rose-border: rgba(251, 113, 133, 0.42);
+  --accent-rose-soft: rgba(251, 113, 133, 0.13);
+  --accent-rose-border: rgba(251, 113, 133, 0.36);
 
   --accent-sky: #38bdf8;
-  --accent-sky-soft: rgba(56, 189, 248, 0.15);
-  --accent-sky-border: rgba(56, 189, 248, 0.42);
+  --accent-sky-soft: rgba(56, 189, 248, 0.13);
+  --accent-sky-border: rgba(56, 189, 248, 0.36);
 
   --accent-purple: #a78bfa;
-  --accent-purple-soft: rgba(167, 139, 250, 0.15);
-  --accent-purple-border: rgba(167, 139, 250, 0.42);
+  --accent-purple-soft: rgba(167, 139, 250, 0.13);
+  --accent-purple-border: rgba(167, 139, 250, 0.36);
 
-  --bracket-bg: rgba(226, 177, 71, 0.14);
-  --bracket-border: rgba(226, 177, 71, 0.40);
-  --bracket-ink: #f1c764;
+  --bracket-bg: rgba(226, 177, 71, 0.12);
+  --bracket-border: rgba(226, 177, 71, 0.28);
+  --bracket-ink: #ecc463;
   --footnote-ink: #52c6a1;
 
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.22);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 html,
@@ -104,17 +104,17 @@ body {
 
 .font-arabic-uthmani {
   font-family: "UthmanicHafs", "Traditional Arabic", "Amiri", serif;
-  line-height: 2.18;
+  line-height: 2.15;
 }
 
 .font-arabic-classical {
   font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Amiri", system-ui, sans-serif;
-  line-height: 1.98;
+  line-height: 1.95;
 }
 
 .bayt-arabic {
   font-family: "UthmanicHafs", "Traditional Arabic", "Amiri", serif;
-  line-height: 2.28;
+  line-height: 2.25;
 }
 
 .academy-card {

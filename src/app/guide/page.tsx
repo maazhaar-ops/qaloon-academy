@@ -1,16 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   BookMarked,
-  BookOpen,
+  ChevronDown,
+  ChevronUp,
   Compass,
   GitBranch,
-  Layers,
-  Sparkles,
   UserCheck,
-  Zap,
 } from 'lucide-react';
 import {
   IMAM_NAFI_BIO,
@@ -53,99 +50,86 @@ function ScholarBioCard({ profile }: { profile: ScholarProfile }) {
   const fnMap = Object.fromEntries(Array.from(new Set(fns)).map((id, idx) => [id, idx + 1]));
 
   return (
-    <article id={`bio-${profile.id}`} className="academy-card rounded-3xl p-5 sm:p-7 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
-              style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
-            >
-              {profile.id === 'nafi' ? 'The Imam (Al-Qira\'ah)' : 'The Rawi (Ar-Riwayah)'}
+    <article id={`bio-${profile.id}`} className="academy-card rounded-2xl p-5 sm:p-7 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ink-muted)]">
+            <span className="uppercase tracking-wider text-[var(--accent-emerald)]">
+              {profile.id === 'nafi' ? 'The Imam · Al-Qira\'ah' : 'The Rawi · Ar-Riwayah'}
             </span>
-            <span
-              className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-              style={{ backgroundColor: 'var(--accent-amber-soft)', color: 'var(--accent-amber)' }}
-            >
+            <span>·</span>
+            <span>
               {profile.bornHijri} – {profile.diedHijri}
             </span>
             {profile.diedBracket && <SecondaryBracketPill textEn={profile.diedBracket} />}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: 'var(--ink-primary)' }}>
-            {profile.nameEn}
-          </h2>
-          <div dir="rtl" className="font-arabic-uthmani text-xl sm:text-2xl" style={{ color: 'var(--accent-emerald)' }}>
-            {profile.nameAr}
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[var(--ink-primary)]">
+              {profile.nameEn}
+            </h2>
+            <span dir="rtl" className="font-arabic-uthmani text-xl text-[var(--accent-emerald)]">
+              {profile.nameAr}
+            </span>
           </div>
-          <p className="text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
+
+          <p className="text-xs text-[var(--ink-muted)]">
             {profile.fullNameEn} · Kunyah: {profile.kunyahEn} ({profile.kunyahAr})
           </p>
-          <p className="pt-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+          <p className="pt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
             {profile.tagline}
           </p>
         </div>
 
         <div
           dir="rtl"
-          className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border self-start"
-          style={{
-            backgroundColor: 'var(--accent-emerald-soft)',
-            borderColor: 'var(--accent-emerald-border)',
-            color: 'var(--accent-emerald)',
-          }}
+          className="flex h-13 w-13 shrink-0 flex-col items-center justify-center rounded-xl border border-[var(--accent-emerald-border)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] self-start"
           title="Shatibiyyah letter code (Ramz)"
         >
-          <span className="font-arabic-uthmani text-3xl leading-none">{profile.ramz}</span>
+          <span className="font-arabic-uthmani text-2xl leading-none">{profile.ramz}</span>
           <span dir="ltr" className="text-[9px] font-bold uppercase tracking-wider mt-0.5">
             Ramz
           </span>
         </div>
       </div>
 
-      {/* Quick Facts Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {/* Hairline Key Facts Grid */}
+      <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 border-b border-[var(--border-subtle)] pb-5 text-xs">
         {profile.quickFacts.map((fact) => (
-          <div
-            key={fact.label}
-            className="rounded-xl border p-3"
-            style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)' }}
-          >
-            <div className="text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+          <div key={fact.label}>
+            <dt className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               {fact.label}
-            </div>
-            <div className="mt-0.5 text-xs sm:text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
+            </dt>
+            <dd className="mt-0.5 font-semibold text-[var(--ink-primary)]">
               {fact.value}
               <SecondaryBracketPill textEn={fact.bracket} />
               {scholarlyMode === 'full' &&
                 fact.footnoteIds?.map((fid) => (
                   <FootnoteBadge key={fid} footnoteId={fid} indexNumber={fnMap[fid]} />
                 ))}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      {/* Narrative Sections */}
+      {/* Editorial Narrative */}
       <div className="space-y-5">
         {profile.sections.map((sec) => (
-          <div key={sec.id} className="space-y-2">
+          <section key={sec.id} className="space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-base sm:text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
-                {sec.heading}
-              </h3>
-              <span dir="rtl" className="font-arabic-classical text-sm font-semibold" style={{ color: 'var(--accent-emerald)' }}>
+              <h3 className="text-base font-bold text-[var(--ink-primary)]">{sec.heading}</h3>
+              <span dir="rtl" className="font-arabic-classical text-xs text-[var(--ink-muted)]">
                 {sec.headingAr}
               </span>
             </div>
-            <div className="space-y-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            <div className="space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {sec.paragraphs.map((p, i) => (
                 <p key={i}>
                   <ScholarlyAnnotation rule={p} footnoteIndexMap={fnMap} />
                 </p>
               ))}
             </div>
-          </div>
+          </section>
         ))}
       </div>
 
@@ -159,6 +143,7 @@ function ScholarBioCard({ profile }: { profile: ScholarProfile }) {
 
 export default function GuidePage() {
   const [sectionTab, setSectionTab] = useState<'biographies' | 'recitation_guide'>('biographies');
+  const [legendOpen, setLegendOpen] = useState(false);
   const scholarlyMode = useCourseStore((s) => s.scholarlyMode);
   const setActiveContext = useCourseStore((s) => s.setActiveContext);
 
@@ -168,79 +153,53 @@ export default function GuidePage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Hero */}
-      <section className="academy-card rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
-              style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
-            >
-              <BookOpen className="h-3.5 w-3.5" /> Scholarly Handbook · Tariq al-Shatibiyyah
-            </span>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: 'var(--ink-primary)' }}>
-              Biographies &amp; Complete Recitation Guide of Imam Qaloon
-            </h1>
-            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              Primary text presents the foremost accepted recitation (<em>al-muqaddam fi al-ada&apos;</em> from <em>Al-Jisr al-Ma&apos;mun</em> &amp; <em>Jami&apos; al-Manafi&apos;</em>), secondary <em>Shatibiyyah</em> faces appear inline in{' '}
-              <span
-                className="rounded px-1.5 py-0.5 font-semibold"
-                style={{ backgroundColor: 'var(--bracket-bg)', color: 'var(--bracket-ink)' }}
-              >
-                [gold brackets]
-              </span>
-              , and scholarly <em>al-Taysir</em> divergences &amp; classical citations sit in clickable superscript footnotes.
+      {/* Clean Page Header & Segmented Switcher */}
+      <header className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-emerald)]">
+              Tariq al-Shatibiyyah · Scholarly Handbook
             </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/crash-course"
-              className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold"
-              style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
-            >
-              <Zap className="h-3.5 w-3.5" style={{ color: 'var(--accent-amber)' }} />
-              Tahrirat Simulator
-            </Link>
-            <Link
-              href="/farsh"
-              className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold"
-              style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
-            >
-              <Layers className="h-3.5 w-3.5" style={{ color: 'var(--accent-emerald)' }} />
-              114-Surah Farsh
-            </Link>
+            <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink-primary)]">
+              Biographies &amp; Recitation Guide
+            </h1>
+            <p className="mt-1 text-sm text-[var(--ink-secondary)] max-w-2xl">
+              Primary text follows <em>al-muqaddam fi al-ada&apos;</em>; secondary <em>Shatibiyyah</em> faces appear inline in{' '}
+              <span className="rounded bg-[var(--bracket-bg)] px-1 py-0.5 font-medium text-[var(--bracket-ink)]">
+                [brackets]
+              </span>{' '}
+              with clickable scholarly footnotes.
+            </p>
           </div>
         </div>
 
-        {/* Main Section Switcher */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] p-1">
           <button
             type="button"
             onClick={() => setSectionTab('biographies')}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-            style={{
-              backgroundColor: sectionTab === 'biographies' ? 'var(--accent-emerald)' : 'var(--bg-well)',
-              color: sectionTab === 'biographies' ? '#ffffff' : 'var(--ink-secondary)',
-            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+              sectionTab === 'biographies'
+                ? 'bg-[var(--bg-surface)] text-[var(--accent-emerald)] shadow-xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            }`}
           >
-            <UserCheck className="h-4 w-4" />
-            Biographies &amp; Golden Isnad
+            <UserCheck className="h-3.5 w-3.5" />
+            Biographies &amp; Isnad
           </button>
           <button
             type="button"
             onClick={() => setSectionTab('recitation_guide')}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-            style={{
-              backgroundColor: sectionTab === 'recitation_guide' ? 'var(--accent-emerald)' : 'var(--bg-well)',
-              color: sectionTab === 'recitation_guide' ? '#ffffff' : 'var(--ink-secondary)',
-            }}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+              sectionTab === 'recitation_guide'
+                ? 'bg-[var(--bg-surface)] text-[var(--accent-emerald)] shadow-xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            }`}
           >
-            <BookMarked className="h-4 w-4" />
-            Complete 15-Chapter Recitation Guide
+            <BookMarked className="h-3.5 w-3.5" />
+            15-Chapter Recitation Guide
           </button>
         </div>
-      </section>
+      </header>
 
       {/* TAB 1: BIOGRAPHIES & ISNAD */}
       {sectionTab === 'biographies' && (
@@ -248,69 +207,56 @@ export default function GuidePage() {
           <ScholarBioCard profile={IMAM_NAFI_BIO} />
           <ScholarBioCard profile={IMAM_QALOON_BIO} />
 
-          {/* Golden Isnad Chain */}
-          <section className="academy-card rounded-3xl p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* Clean Hairline Golden Isnad */}
+          <section className="academy-card rounded-2xl p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
               <div className="flex items-center gap-2">
-                <GitBranch className="h-5 w-5" style={{ color: 'var(--accent-emerald)' }} />
-                <h2 className="text-xl font-extrabold" style={{ color: 'var(--ink-primary)' }}>
-                  Unbroken Isnad: Prophet ﷺ → Nafi&apos; → Qaloon → Tariq al-Shatibiyyah
+                <GitBranch className="h-4 w-4 text-[var(--accent-emerald)]" />
+                <h2 className="text-lg font-extrabold text-[var(--ink-primary)]">
+                  Unbroken Isnad to Tariq al-Shatibiyyah
                 </h2>
               </div>
               <FootnoteBadge footnoteId="fn-shatibiyyah-path" indexNumber={1} />
             </div>
-            <p className="mt-1 text-xs sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
-              The exclusive transmission chain codified by Imam Abu &apos;Amr al-Dani (<em>al-Taysir</em>) and versified by Imam al-Shatibi (<em>Hirz al-Amani</em>).
-            </p>
 
-            <div className="mt-5 space-y-2.5">
+            <ol className="divide-y divide-[var(--border-subtle)]">
               {PROPHET_TO_SHATIBIYYAH_ISNAD.map((node, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3.5 rounded-2xl border p-4"
-                  style={{
-                    backgroundColor: node.highlight ? 'var(--accent-emerald-soft)' : 'var(--bg-well)',
-                    borderColor: node.highlight ? 'var(--accent-emerald-border)' : 'var(--border-subtle)',
-                  }}
-                >
-                  <div
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
-                    style={{
-                      backgroundColor: node.highlight ? 'var(--accent-emerald)' : 'var(--bg-surface)',
-                      color: node.highlight ? '#ffffff' : 'var(--ink-secondary)',
-                    }}
+                <li key={idx} className="flex items-start gap-3.5 py-3.5">
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                      node.highlight
+                        ? 'bg-[var(--accent-emerald)] text-white'
+                        : 'bg-[var(--bg-well)] text-[var(--ink-muted)]'
+                    }`}
                   >
                     {idx + 1}
-                  </div>
+                  </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-                          style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--accent-emerald)' }}
-                        >
-                          {node.generation}
-                        </span>
-                        <span className="text-sm sm:text-base font-bold" style={{ color: 'var(--ink-primary)' }}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-sm font-bold text-[var(--ink-primary)]">
                           {node.nameEn}
                         </span>
                         {node.years && (
-                          <span className="text-xs font-bold" style={{ color: 'var(--accent-amber)' }}>
+                          <span className="text-xs font-semibold text-[var(--accent-amber)]">
                             ({node.years})
                           </span>
                         )}
+                        <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                          · {node.generation}
+                        </span>
                       </div>
-                      <span dir="rtl" className="font-arabic-uthmani text-base" style={{ color: 'var(--accent-emerald)' }}>
+                      <span dir="rtl" className="font-arabic-uthmani text-base text-[var(--accent-emerald)]">
                         {node.nameAr}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                       {node.note}
                     </p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
             <FootnoteListSection footnoteIds={['fn-shatibiyyah-path']} />
           </section>
         </div>
@@ -318,64 +264,75 @@ export default function GuidePage() {
 
       {/* TAB 2: COMPLETE 15-CHAPTER RECITATION GUIDE */}
       {sectionTab === 'recitation_guide' && (
-        <div className="space-y-6">
-          {/* Diacritic & Mushaf Symbol Legend */}
-          <section className="academy-card rounded-2xl p-5">
-            <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4" style={{ color: 'var(--accent-emerald)' }} />
-              <h2 className="text-base font-extrabold" style={{ color: 'var(--ink-primary)' }}>
-                Qaloon Mushaf Diacritic &amp; Symbol Legend
-              </h2>
-            </div>
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {QALOON_DIACRITIC_LEGEND.map((item) => (
-                <div
-                  key={item.nameEn}
-                  className="rounded-xl border p-3 text-xs"
-                  style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)' }}
+        <div className="space-y-5">
+          {/* Sleek Single-Row Chapter Navigator + Diacritic Legend Toggle */}
+          <div className="academy-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 flex-1 min-w-0">
+                <label
+                  htmlFor="guide-chapter-jump"
+                  className="text-xs font-bold text-[var(--ink-muted)] whitespace-nowrap"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold" style={{ color: 'var(--ink-primary)' }}>
-                      {item.nameEn}
-                    </span>
+                  Jump to Chapter:
+                </label>
+                <select
+                  id="guide-chapter-jump"
+                  defaultValue=""
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const el = document.getElementById(e.target.value);
+                    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="flex-1 min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] outline-none"
+                >
+                  <option value="" disabled>
+                    Select any of the 15 chapters...
+                  </option>
+                  {RECITATION_GUIDE_CHAPTERS.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      Ch. {ch.order} — {ch.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLegendOpen((v) => !v)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)] px-3 py-1.5 text-xs font-bold text-[var(--ink-primary)] hover:bg-[var(--accent-emerald-soft)] hover:text-[var(--accent-emerald)] transition cursor-pointer shrink-0"
+              >
+                <Compass className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                <span>Mushaf Diacritic Legend (7)</span>
+                {legendOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+
+            {legendOpen && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-[var(--border-subtle)] pt-3">
+                {QALOON_DIACRITIC_LEGEND.map((item) => (
+                  <div
+                    key={item.nameEn}
+                    className="flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-well)]/70 p-3 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-[var(--ink-primary)]">{item.nameEn}</div>
+                      <p className="mt-0.5 leading-relaxed text-[var(--ink-secondary)]">
+                        {item.meaning}
+                      </p>
+                    </div>
                     <span
                       dir="rtl"
-                      className="rounded-lg px-2 py-0.5 font-arabic-uthmani text-lg"
-                      style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--accent-emerald)' }}
+                      className="shrink-0 rounded-lg bg-[var(--bg-surface)] px-2.5 py-0.5 font-arabic-uthmani text-lg text-[var(--accent-emerald)]"
                     >
                       {item.exampleAr}
                     </span>
                   </div>
-                  <p className="mt-1 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    {item.meaning}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            )}
+          </div>
 
-          {/* Chapter Quick Jump Bar */}
-          <nav
-            aria-label="Recitation Guide chapters"
-            className="academy-card rounded-2xl p-4 flex flex-wrap gap-1.5"
-          >
-            {RECITATION_GUIDE_CHAPTERS.map((ch) => (
-              <a
-                key={ch.id}
-                href={`#${ch.id}`}
-                className="rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors hover:opacity-90"
-                style={{
-                  backgroundColor: 'var(--bg-well)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
-              >
-                {ch.order}. {ch.title.split('(')[0].trim()}
-              </a>
-            ))}
-          </nav>
-
-          {/* All 15 Chapters */}
+          {/* 15 Clean Editorial Chapters */}
           <div className="space-y-5">
             {RECITATION_GUIDE_CHAPTERS.map((ch) => {
               const chFns = collectChapterFootnotes(ch);
@@ -385,92 +342,92 @@ export default function GuidePage() {
                 <article
                   key={ch.id}
                   id={ch.id}
-                  className="academy-card scroll-mt-20 rounded-3xl p-5 sm:p-6 space-y-4"
+                  className="academy-card scroll-mt-18 rounded-2xl p-5 sm:p-6 space-y-4"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="rounded-lg px-2 py-0.5 text-[11px] font-extrabold"
-                          style={{ backgroundColor: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' }}
-                        >
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[var(--ink-muted)]">
+                        <span className="uppercase tracking-wider text-[var(--accent-emerald)]">
                           Chapter {ch.order}
                         </span>
                         {ch.baytRefs && (
-                          <span className="text-[11px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                            {ch.baytRefs}
-                          </span>
+                          <>
+                            <span>·</span>
+                            <span>{ch.baytRefs}</span>
+                          </>
                         )}
                       </div>
-                      <h2 className="mt-1.5 text-lg sm:text-xl font-extrabold" style={{ color: 'var(--ink-primary)' }}>
+                      <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[var(--ink-primary)]">
                         {ch.title}
                       </h2>
-                      <p className="text-xs sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                      <p className="mt-0.5 text-xs sm:text-sm text-[var(--ink-secondary)]">
                         {ch.subtitle}
                       </p>
                     </div>
-                    <div dir="rtl" className="font-arabic-uthmani text-lg sm:text-xl" style={{ color: 'var(--accent-emerald)' }}>
+                    <div dir="rtl" className="font-arabic-uthmani text-lg text-[var(--accent-emerald)]">
                       {ch.titleAr}
                     </div>
                   </div>
 
                   {/* Overview */}
-                  <div
-                    className="rounded-xl border p-3.5 text-xs sm:text-sm leading-relaxed"
-                    style={{ backgroundColor: 'var(--bg-well)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
-                  >
+                  <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
                     <ScholarlyAnnotation rule={ch.overview} footnoteIndexMap={fnMap} />
-                  </div>
+                  </p>
 
                   {/* Rules List */}
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-2 border-l-2 border-[var(--accent-emerald-border)] pl-4">
                     {ch.rules.map((r, ri) => (
                       <li
                         key={ri}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed"
-                        style={{ color: 'var(--ink-primary)' }}
+                        className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]"
                       >
-                        <Sparkles className="mt-1 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-emerald)' }} />
-                        <div className="min-w-0 flex-1">
-                          <ScholarlyAnnotation rule={r} footnoteIndexMap={fnMap} />
-                        </div>
+                        <ScholarlyAnnotation rule={r} footnoteIndexMap={fnMap} />
                       </li>
                     ))}
                   </ul>
 
-                  {/* Hafs vs Qaloon Examples Table */}
+                  {/* Clean Hairline Comparison Table */}
                   {ch.examples.length > 0 && (
-                    <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
                       <table className="w-full text-left text-xs">
                         <thead>
-                          <tr style={{ backgroundColor: 'var(--bg-well)', color: 'var(--ink-secondary)' }}>
-                            <th className="px-3 py-2 font-bold">Reference</th>
-                            <th className="px-3 py-2 font-bold text-right">Hafs Baseline</th>
+                          <tr className="bg-[var(--bg-well)] text-[var(--ink-muted)]">
+                            <th className="px-3 py-2 font-bold">Ref</th>
+                            <th className="px-3 py-2 font-bold text-right">Hafs</th>
                             <th className="px-3 py-2 font-bold text-right">Qaloon Primary</th>
                             {scholarlyMode === 'full' && (
                               <th className="px-3 py-2 font-bold text-right">[Secondary]</th>
                             )}
-                            <th className="px-3 py-2 font-bold">Rule Summary</th>
+                            <th className="px-3 py-2 font-bold">Ruling</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
                           {ch.examples.map((ex, ei) => (
-                            <tr key={ei} style={{ backgroundColor: 'var(--bg-surface)' }}>
-                              <td className="px-3 py-2.5 font-semibold whitespace-nowrap" style={{ color: 'var(--ink-muted)' }}>
+                            <tr key={ei}>
+                              <td className="px-3 py-2.5 font-medium whitespace-nowrap text-[var(--ink-muted)]">
                                 {ex.ayahRef}
                               </td>
-                              <td dir="rtl" className="px-3 py-2.5 text-right font-arabic-uthmani text-lg whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
+                              <td
+                                dir="rtl"
+                                className="px-3 py-2.5 text-right font-arabic-uthmani text-lg whitespace-nowrap text-[var(--ink-secondary)]"
+                              >
                                 {ex.hafsAr}
                               </td>
-                              <td dir="rtl" className="px-3 py-2.5 text-right font-arabic-uthmani text-lg whitespace-nowrap" style={{ color: 'var(--accent-emerald)' }}>
+                              <td
+                                dir="rtl"
+                                className="px-3 py-2.5 text-right font-arabic-uthmani text-lg whitespace-nowrap text-[var(--accent-emerald)]"
+                              >
                                 {ex.qaloonPrimaryAr}
                               </td>
                               {scholarlyMode === 'full' && (
-                                <td dir="rtl" className="px-3 py-2.5 text-right font-arabic-uthmani text-base whitespace-nowrap" style={{ color: 'var(--bracket-ink)' }}>
+                                <td
+                                  dir="rtl"
+                                  className="px-3 py-2.5 text-right font-arabic-uthmani text-base whitespace-nowrap text-[var(--bracket-ink)]"
+                                >
                                   {ex.qaloonSecondaryAr ? `[${ex.qaloonSecondaryAr}]` : '—'}
                                 </td>
                               )}
-                              <td className="px-3 py-2.5 leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
+                              <td className="px-3 py-2.5 leading-relaxed text-[var(--ink-primary)]">
                                 {ex.ruleSummaryEn}
                                 <SecondaryBracketPill textEn={ex.secondaryBracketEn} />
                                 {scholarlyMode === 'full' &&
@@ -485,44 +442,40 @@ export default function GuidePage() {
                     </div>
                   )}
 
-                  {/* Optional Exception Pills */}
+                  {/* Optional Exceptions */}
                   {ch.exceptions && ch.exceptions.length > 0 && (
                     <div className="space-y-2 pt-1">
                       {ch.exceptionListTitle && (
-                        <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                           {ch.exceptionListTitle}
                         </div>
                       )}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                         {ch.exceptions.map((ex, xi) => (
-                          <div
-                            key={xi}
-                            className="rounded-xl border p-3 text-xs"
-                            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span dir="rtl" className="font-arabic-uthmani text-lg" style={{ color: 'var(--accent-emerald)' }}>
+                          <div key={xi} className="flex flex-wrap items-baseline justify-between gap-2 px-3.5 py-2.5 text-xs">
+                            <div className="flex items-baseline gap-2.5">
+                              <span dir="rtl" className="font-arabic-uthmani text-lg text-[var(--accent-emerald)]">
                                 {ex.arabic}
                               </span>
-                              <span className="text-[11px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                              <span className="text-[11px] font-medium text-[var(--ink-muted)]">
                                 {ex.ayahRef}
                               </span>
                             </div>
-                            <p className="mt-1 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                            <span className="text-[var(--ink-secondary)]">
                               {ex.noteEn}
                               <SecondaryBracketPill textEn={ex.secondaryBracketEn} />
                               {scholarlyMode === 'full' &&
                                 ex.footnoteIds?.map((fid) => (
                                   <FootnoteBadge key={fid} footnoteId={fid} indexNumber={fnMap[fid]} />
                                 ))}
-                            </p>
+                            </span>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
 
-                  <FootnoteListSection footnoteIds={chFns} title={`Chapter ${ch.order} Footnotes & Citations`} />
+                  <FootnoteListSection footnoteIds={chFns} title={`Chapter ${ch.order} Footnotes`} />
                 </article>
               );
             })}

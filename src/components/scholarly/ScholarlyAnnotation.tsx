@@ -15,8 +15,8 @@ const CATEGORY_BADGES: Record<FootnoteCategory, { label: string; tone: string; b
   },
   taysir_divergence: {
     label: 'Taysir / Scholarly Note',
-    tone: 'var(--accent-purple)',
-    bg: 'var(--accent-purple-soft)',
+    tone: 'var(--accent-amber)',
+    bg: 'var(--accent-amber-soft)',
   },
   biographical_source: {
     label: 'Historical Source',
@@ -30,8 +30,8 @@ const CATEGORY_BADGES: Record<FootnoteCategory, { label: string; tone: string; b
   },
   verse_count: {
     label: 'Verse Count / Mushaf',
-    tone: 'var(--accent-sky)',
-    bg: 'var(--accent-sky-soft)',
+    tone: 'var(--accent-emerald)',
+    bg: 'var(--accent-emerald-soft)',
   },
 };
 
@@ -76,22 +76,21 @@ export function FootnoteBadge({ footnoteId, indexNumber }: FootnoteBadgeProps) {
         }}
         aria-expanded={open}
         aria-label={`Scholarly footnote: ${fn.label}`}
-        className="inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none transition-transform hover:scale-105 cursor-pointer"
+        className="inline-flex items-center justify-center rounded px-1 text-[10px] font-bold leading-tight transition-colors hover:underline cursor-pointer"
         style={{
           color: 'var(--footnote-ink)',
           backgroundColor: 'var(--accent-emerald-soft)',
-          border: '1px solid var(--accent-emerald-border)',
           verticalAlign: 'super',
         }}
       >
-        {indexNumber ?? 'fn'}
+        {indexNumber ?? '•'}
       </button>
 
       {open && (
         <span
           role="dialog"
           aria-label={fn.label}
-          className="fixed inset-x-3 bottom-20 z-50 md:absolute md:inset-x-auto md:bottom-auto md:left-0 md:top-full md:mt-2 block w-auto md:w-[340px] rounded-xl p-3.5 text-left text-xs leading-relaxed shadow-xl"
+          className="fixed inset-x-3 bottom-20 z-50 md:absolute md:inset-x-auto md:bottom-auto md:left-0 md:top-full md:mt-2 block w-auto md:w-[340px] rounded-xl p-3.5 text-left text-xs leading-relaxed"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             border: '1px solid var(--border-strong)',
@@ -102,7 +101,7 @@ export function FootnoteBadge({ footnoteId, indexNumber }: FootnoteBadgeProps) {
           <span className="flex items-start justify-between gap-2 mb-1.5">
             <span className="flex flex-col gap-1">
               <span
-                className="inline-flex w-fit items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+                className="inline-flex w-fit items-center rounded px-1.5 py-0.5 text-[10px] font-semibold"
                 style={{ color: badge.tone, backgroundColor: badge.bg }}
               >
                 {badge.label}
@@ -165,12 +164,11 @@ export function SecondaryBracketPill({ textEn, textAr, className }: SecondaryBra
   return (
     <span
       className={cn(
-        'inline rounded-md px-1.5 py-0.5 text-[0.88em] font-medium mx-1 align-baseline',
+        'inline rounded px-1.5 py-0.5 text-[0.9em] font-medium mx-0.5 align-baseline',
         className
       )}
       style={{
         backgroundColor: 'var(--bracket-bg)',
-        border: '1px solid var(--bracket-border)',
         color: 'var(--bracket-ink)',
       }}
       title="Authentic secondary face in Tariq al-Shatibiyyah"
@@ -233,7 +231,7 @@ interface FootnoteListSectionProps {
 
 export function FootnoteListSection({
   footnoteIds,
-  title = 'Scholarly Footnotes & Source Citations',
+  title = 'Footnotes & Citations',
   defaultOpen = false,
 }: FootnoteListSectionProps) {
   const scholarlyMode = useCourseStore((s) => s.scholarlyMode);
@@ -265,17 +263,16 @@ export function FootnoteListSection({
 
       {open && (
         <div
-          className="space-y-3 border-t px-3.5 py-3 text-xs"
+          className="divide-y border-t px-3.5 text-xs"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           {uniqueIds.map((id, i) => {
             const fn = SCHOLARLY_FOOTNOTES[id];
-            const badge = CATEGORY_BADGES[fn.category];
             return (
-              <div key={id} className="space-y-1">
+              <div key={id} className="py-3 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold"
+                    className="inline-flex h-4 w-4 items-center justify-center rounded text-[10px] font-bold"
                     style={{
                       backgroundColor: 'var(--accent-emerald-soft)',
                       color: 'var(--footnote-ink)',
@@ -286,27 +283,21 @@ export function FootnoteListSection({
                   <span className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
                     {fn.label}
                   </span>
-                  <span
-                    className="rounded px-1.5 py-0.5 text-[10px] font-medium"
-                    style={{ color: badge.tone, backgroundColor: badge.bg }}
-                  >
-                    {badge.label}
-                  </span>
                 </div>
-                <p className="pl-7 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                <p className="pl-6 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                   {fn.textEn}
                 </p>
                 {fn.arabicQuote && (
                   <p
                     dir="rtl"
-                    className="ml-7 rounded-lg px-2.5 py-1.5 text-right font-arabic-uthmani text-base"
+                    className="ml-6 rounded-lg px-2.5 py-1.5 text-right font-arabic-uthmani text-base"
                     style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--ink-primary)' }}
                   >
                     {fn.arabicQuote}
                   </p>
                 )}
-                <p className="pl-7 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  Source: {fn.sourceCitation}
+                <p className="pl-6 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                  {fn.sourceCitation}
                 </p>
               </div>
             );
