@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "LearnerProgress": {
+      "title": "Qaloon Academy Learner Progress",
+      "description": "Per-user course completion, unit quiz mastery scores, XP, study streak, SM-2 spaced repetition state, and bookmarked Matn abyat and Farsh entries for Qaloon Academy.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Immutable Firebase Auth UID matching the document ID",
+          "maxLength": 128
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "IDs of completed lessons (max 200)",
+          "items": { "type": "string", "maxLength": 64 }
+        },
+        "lessonBestScores": {
+          "type": "object",
+          "description": "Map of lessonId to best percentage score (0-100, max 200 keys)"
+        },
+        "unitQuizBestScores": {
+          "type": "object",
+          "description": "Map of unitId to best mastery quiz percentage score (0-100, max 50 keys)"
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total accumulated experience points (0..10000000)"
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive study days (0..10000)"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD or empty string",
+          "maxLength": 20,
+          "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        },
+        "dailyXpToday": {
+          "type": "integer",
+          "description": "XP earned on lastStudyDate (0..100000)"
+        },
+        "dailyGoalXp": {
+          "type": "integer",
+          "description": "User daily XP target (10..500)"
+        },
+        "srsState": {
+          "type": "object",
+          "description": "Map of SRS cardId to SM-2 state object (max 300 keys)"
+        },
+        "bookmarkedBaytIds": {
+          "type": "array",
+          "description": "Bookmarked Matn bayt IDs (max 500)",
+          "items": { "type": "string", "maxLength": 80 }
+        },
+        "bookmarkedFarshIds": {
+          "type": "array",
+          "description": "Bookmarked Farsh word IDs (max 500)",
+          "items": { "type": "string", "maxLength": 80 }
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last modification (>= 0)"
+        }
+      },
+      "required": [
+        "ownerId",
+        "completedLessonIds",
+        "lessonBestScores",
+        "unitQuizBestScores",
+        "xp",
+        "streakDays",
+        "lastStudyDate",
+        "dailyXpToday",
+        "dailyGoalXp",
+        "srsState",
+        "bookmarkedBaytIds",
+        "bookmarkedFarshIds",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/learnerProgress/{userId}": {
+      "schema": "LearnerProgress",
+      "description": "Owner-only Qaloon Academy learner progress document keyed by Firebase Auth UID"
+    }
+  }
+}

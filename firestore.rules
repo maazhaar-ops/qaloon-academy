@@ -1,0 +1,125 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection: learnerProgress (ID: {userId} == request.auth.uid)
+// Fields (13 required, exact allowlist):
+//   ownerId: string (required, immutable, == userId, size <= 128)
+//   completedLessonIds: list (required, size <= 200)
+//   lessonBestScores: map (required, size <= 200)
+//   unitQuizBestScores: map (required, size <= 50)
+//   xp: int (required, 0..10000000)
+//   streakDays: int (required, 0..10000)
+//   lastStudyDate: string (required, empty or YYYY-MM-DD, size <= 20)
+//   dailyXpToday: int (required, 0..100000)
+//   dailyGoalXp: int (required, 10..500)
+//   srsState: map (required, size <= 300)
+//   bookmarkedBaytIds: list (required, size <= 500)
+//   bookmarkedFarshIds: list (required, size <= 500)
+//   updatedAt: int (required, epoch ms 0..9999999999999)
+//
+// Access Matrix:
+// Collection learnerProgress/{userId}:
+//   get: owner only (request.auth.uid == userId)
+//   list: denied (false)
+//   create: owner only, ownerId == userId, full schema + bounds validation
+//   update: owner only, ownerId immutable, full schema + bounds validation
+//   delete: owner only
+// All other collections/paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidLearnerProgress(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'completedLessonIds',
+          'lessonBestScores',
+          'unitQuizBestScores',
+          'xp',
+          'streakDays',
+          'lastStudyDate',
+          'dailyXpToday',
+          'dailyGoalXp',
+          'srsState',
+          'bookmarkedBaytIds',
+          'bookmarkedFarshIds',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'completedLessonIds',
+          'lessonBestScores',
+          'unitQuizBestScores',
+          'xp',
+          'streakDays',
+          'lastStudyDate',
+          'dailyXpToday',
+          'dailyGoalXp',
+          'srsState',
+          'bookmarkedBaytIds',
+          'bookmarkedFarshIds',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && data.completedLessonIds is list
+        && data.completedLessonIds.size() <= 200
+        && data.lessonBestScores is map
+        && data.lessonBestScores.size() <= 200
+        && data.unitQuizBestScores is map
+        && data.unitQuizBestScores.size() <= 50
+        && data.xp is int
+        && data.xp >= 0
+        && data.xp <= 10000000
+        && data.streakDays is int
+        && data.streakDays >= 0
+        && data.streakDays <= 10000
+        && data.lastStudyDate is string
+        && data.lastStudyDate.size() <= 20
+        && data.lastStudyDate.matches('^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+        && data.dailyXpToday is int
+        && data.dailyXpToday >= 0
+        && data.dailyXpToday <= 100000
+        && data.dailyGoalXp is int
+        && data.dailyGoalXp >= 10
+        && data.dailyGoalXp <= 500
+        && data.srsState is map
+        && data.srsState.size() <= 300
+        && data.bookmarkedBaytIds is list
+        && data.bookmarkedBaytIds.size() <= 500
+        && data.bookmarkedFarshIds is list
+        && data.bookmarkedFarshIds.size() <= 500
+        && data.updatedAt is int
+        && data.updatedAt >= 0
+        && data.updatedAt <= 9999999999999;
+    }
+
+    match /learnerProgress/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidLearnerProgress(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && isValidLearnerProgress(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

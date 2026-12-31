@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "UthmanicHafs";
+  src: url("/fonts/UthmanicHafs1Ver18.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root,
+html[data-theme="light"] {
+  --bg-canvas: #faf8f3;
+  --bg-surface: #ffffff;
+  --bg-well: #f2eee4;
+  --bg-elevated: #fdfcf9;
+  --ink-primary: #1c1e21;
+  --ink-secondary: #4e545c;
+  --ink-muted: #767d85;
+  --border-subtle: #e5dfd1;
+  --border-strong: #d0c6b0;
+
+  --accent-emerald: #1b5e4a;
+  --accent-emerald-hover: #144939;
+  --accent-emerald-soft: rgba(27, 94, 74, 0.11);
+  --accent-emerald-border: rgba(27, 94, 74, 0.34);
+
+  --accent-amber: #b8860b;
+  --accent-amber-hover: #966b06;
+  --accent-amber-soft: rgba(184, 134, 11, 0.13);
+  --accent-amber-border: rgba(184, 134, 11, 0.42);
+
+  --accent-rose: #be123c;
+  --accent-rose-soft: rgba(190, 18, 60, 0.11);
+  --accent-rose-border: rgba(190, 18, 60, 0.35);
+
+  --accent-sky: #0369a1;
+  --accent-sky-soft: rgba(3, 105, 161, 0.11);
+  --accent-sky-border: rgba(3, 105, 161, 0.35);
+
+  --accent-purple: #6d28d9;
+  --accent-purple-soft: rgba(109, 40, 217, 0.11);
+  --accent-purple-border: rgba(109, 40, 217, 0.35);
+
+  --bracket-bg: rgba(184, 134, 11, 0.10);
+  --bracket-border: rgba(184, 134, 11, 0.36);
+  --bracket-ink: #8a6205;
+  --footnote-ink: #1b5e4a;
+
+  --shadow-card: 0 1px 2px rgba(28, 30, 33, 0.03), 0 8px 24px rgba(72, 58, 32, 0.045);
+  --shadow-elevated: 0 12px 36px rgba(28, 30, 33, 0.11), 0 2px 6px rgba(28, 30, 33, 0.04);
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #0d1115;
+  --bg-surface: #151c22;
+  --bg-well: #1d262e;
+  --bg-elevated: #1a2229;
+  --ink-primary: #f5f2eb;
+  --ink-secondary: #b4bec7;
+  --ink-muted: #828f99;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --accent-emerald: #3db38e;
+  --accent-emerald-hover: #52c6a1;
+  --accent-emerald-soft: rgba(61, 179, 142, 0.16);
+  --accent-emerald-border: rgba(61, 179, 142, 0.42);
+
+  --accent-amber: #e2b147;
+  --accent-amber-hover: #efc463;
+  --accent-amber-soft: rgba(226, 177, 71, 0.16);
+  --accent-amber-border: rgba(226, 177, 71, 0.48);
+
+  --accent-rose: #fb7185;
+  --accent-rose-soft: rgba(251, 113, 133, 0.15);
+  --accent-rose-border: rgba(251, 113, 133, 0.42);
+
+  --accent-sky: #38bdf8;
+  --accent-sky-soft: rgba(56, 189, 248, 0.15);
+  --accent-sky-border: rgba(56, 189, 248, 0.42);
+
+  --accent-purple: #a78bfa;
+  --accent-purple-soft: rgba(167, 139, 250, 0.15);
+  --accent-purple-border: rgba(167, 139, 250, 0.42);
+
+  --bracket-bg: rgba(226, 177, 71, 0.14);
+  --bracket-border: rgba(226, 177, 71, 0.40);
+  --bracket-ink: #f1c764;
+  --footnote-ink: #52c6a1;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.48);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "UthmanicHafs", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-arabic-uthmani {
+  font-family: "UthmanicHafs", "Traditional Arabic", "Amiri", serif;
+  line-height: 2.18;
+}
+
+.font-arabic-classical {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Amiri", system-ui, sans-serif;
+  line-height: 1.98;
+}
+
+.bayt-arabic {
+  font-family: "UthmanicHafs", "Traditional Arabic", "Amiri", serif;
+  line-height: 2.28;
+}
+
+.academy-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}

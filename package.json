@@ -1,0 +1,35 @@
+{
+  "name": "qaloon-academy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p ${PORT:-8080}",
+    "build": "next build",
+    "start": "node server.js",
+    "lint": "eslint",
+    "verify:data": "tsx scripts/verify-qaloon-data.ts",
+    "test:srs": "tsx scripts/test-srs.ts",
+    "test:tahrirat": "tsx scripts/test-tahrirat.ts"
+  },
+  "dependencies": {
+    "firebase": "^11.10.0",
+    "lucide-react": "^0.511.0",
+    "modern-screenshot": "^4.6.0",
+    "next": "^16.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "0.0.2",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.1.6",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.0"
+  }
+}

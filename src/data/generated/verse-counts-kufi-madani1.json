@@ -1,0 +1,1234 @@
+{
+  "kufiTotal": 6236,
+  "madani1Total": 6214,
+  "diffs": [
+    {
+      "id": "vc-001-001",
+      "surahNumber": 1,
+      "surahNameAr": "الفاتحة",
+      "surahNameEn": "Al-Fatihah",
+      "verseHeadAr": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-001-002",
+      "surahNumber": 1,
+      "surahNameAr": "الفاتحة",
+      "surahNameEn": "Al-Fatihah",
+      "verseHeadAr": "أَنْعَمْتَ عَلَيْهِمْ",
+      "countedBy": "madani1_only",
+      "madani1Number": 6
+    },
+    {
+      "id": "vc-002-003",
+      "surahNumber": 2,
+      "surahNameAr": "البقرة",
+      "surahNameEn": "Al-Baqarah",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-002-004",
+      "surahNumber": 2,
+      "surahNameAr": "البقرة",
+      "surahNameEn": "Al-Baqarah",
+      "verseHeadAr": "ٱلْأَلْبَٰبِ ﴿١٩٧﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 197
+    },
+    {
+      "id": "vc-002-005",
+      "surahNumber": 2,
+      "surahNameAr": "البقرة",
+      "surahNameEn": "Al-Baqarah",
+      "verseHeadAr": "يُنفِقُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 217
+    },
+    {
+      "id": "vc-002-006",
+      "surahNumber": 2,
+      "surahNameAr": "البقرة",
+      "surahNameEn": "Al-Baqarah",
+      "verseHeadAr": "تَتَفَكَّرُونَ ﴿٢١٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 219
+    },
+    {
+      "id": "vc-002-007",
+      "surahNumber": 2,
+      "surahNameAr": "البقرة",
+      "surahNameEn": "Al-Baqarah",
+      "verseHeadAr": "ٱلنُّورِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 255
+    },
+    {
+      "id": "vc-003-008",
+      "surahNumber": 3,
+      "surahNameAr": "آل عمران",
+      "surahNameEn": "Aal 'Imran",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-003-009",
+      "surahNumber": 3,
+      "surahNameAr": "آل عمران",
+      "surahNameEn": "Aal 'Imran",
+      "verseHeadAr": "ٱلْفُرْقَانَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 3
+    },
+    {
+      "id": "vc-003-010",
+      "surahNumber": 3,
+      "surahNameAr": "آل عمران",
+      "surahNameEn": "Aal 'Imran",
+      "verseHeadAr": "وَٱلْإِنجِيلَ ﴿٤٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 48
+    },
+    {
+      "id": "vc-003-011",
+      "surahNumber": 3,
+      "surahNameAr": "آل عمران",
+      "surahNameEn": "Aal 'Imran",
+      "verseHeadAr": "مَّقَامُ إِبْرَٰهِيمَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 96,
+      "abuJafarVsShaybahNote": "عند المدني الأول عن أبي جعفر آية رقم ٩٦ خلافًا لشيبة، ولم يعدها الكوفي"
+    },
+    {
+      "id": "vc-004-012",
+      "surahNumber": 4,
+      "surahNameAr": "النساء",
+      "surahNameEn": "An-Nisa'",
+      "verseHeadAr": "ٱلسَّبِيلَ ﴿٤٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 44
+    },
+    {
+      "id": "vc-005-013",
+      "surahNumber": 5,
+      "surahNameAr": "المائدة",
+      "surahNameEn": "Al-Ma'idah",
+      "verseHeadAr": "بِٱلْعُقُودِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 1
+    },
+    {
+      "id": "vc-005-014",
+      "surahNumber": 5,
+      "surahNameAr": "المائدة",
+      "surahNameEn": "Al-Ma'idah",
+      "verseHeadAr": "عَن كَثِيرٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 16
+    },
+    {
+      "id": "vc-006-015",
+      "surahNumber": 6,
+      "surahNameAr": "الأنعام",
+      "surahNameEn": "Al-An'am",
+      "verseHeadAr": "وَٱلنُّورَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 1
+    },
+    {
+      "id": "vc-006-016",
+      "surahNumber": 6,
+      "surahNameAr": "الأنعام",
+      "surahNameEn": "Al-An'am",
+      "verseHeadAr": "بِوَكِيلٍ ﴿٦٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 66
+    },
+    {
+      "id": "vc-006-017",
+      "surahNumber": 6,
+      "surahNameAr": "الأنعام",
+      "surahNameEn": "Al-An'am",
+      "verseHeadAr": "فَيَكُونُ",
+      "countedBy": "madani1_only",
+      "madani1Number": 73
+    },
+    {
+      "id": "vc-006-018",
+      "surahNumber": 6,
+      "surahNameAr": "الأنعام",
+      "surahNameEn": "Al-An'am",
+      "verseHeadAr": "مُّسْتَقِيمٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 162
+    },
+    {
+      "id": "vc-007-019",
+      "surahNumber": 7,
+      "surahNameAr": "الأعراف",
+      "surahNameEn": "Al-A'raf",
+      "verseHeadAr": "الٓمٓصٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-007-020",
+      "surahNumber": 7,
+      "surahNameAr": "الأعراف",
+      "surahNameEn": "Al-A'raf",
+      "verseHeadAr": "تَعُودُونَ ﴿٢٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 29
+    },
+    {
+      "id": "vc-007-021",
+      "surahNumber": 7,
+      "surahNameAr": "الأعراف",
+      "surahNameEn": "Al-A'raf",
+      "verseHeadAr": "ضِعْفًا مِّنَ ٱلنَّارِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 36
+    },
+    {
+      "id": "vc-007-022",
+      "surahNumber": 7,
+      "surahNameAr": "الأعراف",
+      "surahNameEn": "Al-A'raf",
+      "verseHeadAr": "إِسْرَٰٓءِيلَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 136
+    },
+    {
+      "id": "vc-008-023",
+      "surahNumber": 8,
+      "surahNameAr": "الأنفال",
+      "surahNameEn": "Al-Anfal",
+      "verseHeadAr": "مَفْعُولًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 42
+    },
+    {
+      "id": "vc-009-024",
+      "surahNumber": 9,
+      "surahNameAr": "التوبة",
+      "surahNameEn": "At-Tawbah",
+      "verseHeadAr": "وَثَمُودَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 70
+    },
+    {
+      "id": "vc-011-025",
+      "surahNumber": 11,
+      "surahNameAr": "هود",
+      "surahNameEn": "Hud",
+      "verseHeadAr": "تُشْرِكُونَ ﴿٥٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 54
+    },
+    {
+      "id": "vc-011-026",
+      "surahNumber": 11,
+      "surahNameAr": "هود",
+      "surahNameEn": "Hud",
+      "verseHeadAr": "مُّؤْمِنِينَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 85
+    },
+    {
+      "id": "vc-011-027",
+      "surahNumber": 11,
+      "surahNameAr": "هود",
+      "surahNameEn": "Hud",
+      "verseHeadAr": "مُخْتَلِفِينَ ﴿١١٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 118
+    },
+    {
+      "id": "vc-013-028",
+      "surahNumber": 13,
+      "surahNameAr": "الرعد",
+      "surahNameEn": "Ar-Ra'd",
+      "verseHeadAr": "جَدِيدٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 5
+    },
+    {
+      "id": "vc-013-029",
+      "surahNumber": 13,
+      "surahNameAr": "الرعد",
+      "surahNameEn": "Ar-Ra'd",
+      "verseHeadAr": "وَٱلنُّورُ",
+      "countedBy": "madani1_only",
+      "madani1Number": 17
+    },
+    {
+      "id": "vc-013-030",
+      "surahNumber": 13,
+      "surahNameAr": "الرعد",
+      "surahNameEn": "Ar-Ra'd",
+      "verseHeadAr": "بَابٍ ﴿٢٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 23
+    },
+    {
+      "id": "vc-014-031",
+      "surahNumber": 14,
+      "surahNameAr": "إبراهيم",
+      "surahNameEn": "Ibrahim",
+      "verseHeadAr": "ٱلنُّورِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 1
+    },
+    {
+      "id": "vc-014-032",
+      "surahNumber": 14,
+      "surahNameAr": "إبراهيم",
+      "surahNameEn": "Ibrahim",
+      "verseHeadAr": "ٱلنُّورِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 6
+    },
+    {
+      "id": "vc-014-033",
+      "surahNumber": 14,
+      "surahNameAr": "إبراهيم",
+      "surahNameEn": "Ibrahim",
+      "verseHeadAr": "وَثَمُودَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 11
+    },
+    {
+      "id": "vc-014-034",
+      "surahNumber": 14,
+      "surahNameAr": "إبراهيم",
+      "surahNameEn": "Ibrahim",
+      "verseHeadAr": "ٱلسَّمَآءِ ﴿٢٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 24
+    },
+    {
+      "id": "vc-017-035",
+      "surahNumber": 17,
+      "surahNameAr": "الإسراء",
+      "surahNameEn": "Al-Isra'",
+      "verseHeadAr": "سُجَّدًا ﴿١٠٧﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 107
+    },
+    {
+      "id": "vc-018-036",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "زَرْعًا ﴿٣٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 32
+    },
+    {
+      "id": "vc-018-037",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "سَبَبًا ﴿٨٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 84
+    },
+    {
+      "id": "vc-018-038",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "فَأَتْبَعَ سَبَبًا ﴿٨٥﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 85
+    },
+    {
+      "id": "vc-018-039",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "قَوْمًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 83
+    },
+    {
+      "id": "vc-018-040",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "ثُمَّ أَتْبَعَ سَبَبًا ﴿٨٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 89
+    },
+    {
+      "id": "vc-018-041",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "ثُمَّ أَتْبَعَ سَبَبًا ﴿٩٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 92
+    },
+    {
+      "id": "vc-018-042",
+      "surahNumber": 18,
+      "surahNameAr": "الكهف",
+      "surahNameEn": "Al-Kahf",
+      "verseHeadAr": "أَعْمَٰلًا ﴿١٠٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 103
+    },
+    {
+      "id": "vc-019-043",
+      "surahNumber": 19,
+      "surahNameAr": "مريم",
+      "surahNameEn": "Maryam",
+      "verseHeadAr": "كٓهيعٓصٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-019-044",
+      "surahNumber": 19,
+      "surahNameAr": "مريم",
+      "surahNameEn": "Maryam",
+      "verseHeadAr": "مَدًّا",
+      "countedBy": "madani1_only",
+      "madani1Number": 74
+    },
+    {
+      "id": "vc-020-045",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "طه ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-020-046",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "مَحَبَّةً مِّنِّى",
+      "countedBy": "madani1_only",
+      "madani1Number": 38
+    },
+    {
+      "id": "vc-020-047",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "لِنَفْسِى ﴿٤١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 41
+    },
+    {
+      "id": "vc-020-048",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "غَشِيَهُمْ ﴿٧٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 78
+    },
+    {
+      "id": "vc-020-049",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "غَضْبَٰنَ أَسِفًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 84
+    },
+    {
+      "id": "vc-020-050",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "وَإِلَٰهُ مُوسَىٰ",
+      "countedBy": "madani1_only",
+      "madani1Number": 87
+    },
+    {
+      "id": "vc-020-051",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "فَنَسِىَ ﴿٨٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 88
+    },
+    {
+      "id": "vc-020-052",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "ضَلُّوٓاْ ﴿٩٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 92
+    },
+    {
+      "id": "vc-020-053",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "صَفْصَفًا ﴿١٠٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 106
+    },
+    {
+      "id": "vc-020-054",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "هُدًى",
+      "countedBy": "madani1_only",
+      "madani1Number": 120
+    },
+    {
+      "id": "vc-020-055",
+      "surahNumber": 20,
+      "surahNameAr": "طه",
+      "surahNameEn": "Ta-Ha",
+      "verseHeadAr": "ٱلدُّنْيَا",
+      "countedBy": "madani1_only",
+      "madani1Number": 129
+    },
+    {
+      "id": "vc-021-056",
+      "surahNumber": 21,
+      "surahNameAr": "الأنبياء",
+      "surahNameEn": "Al-Anbiya'",
+      "verseHeadAr": "يَضُرُّكُمْ ﴿٦٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 66
+    },
+    {
+      "id": "vc-022-057",
+      "surahNumber": 22,
+      "surahNameAr": "الحج",
+      "surahNameEn": "Al-Hajj",
+      "verseHeadAr": "ٱلْحَمِيمُ ﴿١٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 19
+    },
+    {
+      "id": "vc-022-058",
+      "surahNumber": 22,
+      "surahNameAr": "الحج",
+      "surahNameEn": "Al-Hajj",
+      "verseHeadAr": "وَٱلْجُلُودُ ﴿٢٠﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 20
+    },
+    {
+      "id": "vc-023-059",
+      "surahNumber": 23,
+      "surahNameAr": "المؤمنون",
+      "surahNameEn": "Al-Mu'minun",
+      "verseHeadAr": "هَٰرُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 45
+    },
+    {
+      "id": "vc-024-060",
+      "surahNumber": 24,
+      "surahNameAr": "النور",
+      "surahNameEn": "An-Nur",
+      "verseHeadAr": "وَٱلْأَصَالِ ﴿٣٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 36
+    },
+    {
+      "id": "vc-024-061",
+      "surahNumber": 24,
+      "surahNameAr": "النور",
+      "surahNameEn": "An-Nur",
+      "verseHeadAr": "بِٱلْأَبْصَٰرِ ﴿٤٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 43
+    },
+    {
+      "id": "vc-026-062",
+      "surahNumber": 26,
+      "surahNameAr": "الشعراء",
+      "surahNameEn": "Ash-Shu'ara'",
+      "verseHeadAr": "طسٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-026-063",
+      "surahNumber": 26,
+      "surahNameAr": "الشعراء",
+      "surahNameEn": "Ash-Shu'ara'",
+      "verseHeadAr": "فَلَسَوْفَ تَعْلَمُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 48
+    },
+    {
+      "id": "vc-027-064",
+      "surahNumber": 27,
+      "surahNameAr": "النمل",
+      "surahNameEn": "An-Naml",
+      "verseHeadAr": "شَدِيدٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 33
+    },
+    {
+      "id": "vc-027-065",
+      "surahNumber": 27,
+      "surahNameAr": "النمل",
+      "surahNameEn": "An-Naml",
+      "verseHeadAr": "قَوَارِيرَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 45
+    },
+    {
+      "id": "vc-028-066",
+      "surahNumber": 28,
+      "surahNameAr": "القصص",
+      "surahNameEn": "Al-Qasas",
+      "verseHeadAr": "طسٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-028-067",
+      "surahNumber": 28,
+      "surahNameAr": "القصص",
+      "surahNameEn": "Al-Qasas",
+      "verseHeadAr": "يَسْقُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 22
+    },
+    {
+      "id": "vc-029-068",
+      "surahNumber": 29,
+      "surahNameAr": "العنكبوت",
+      "surahNameEn": "Al-'Ankabut",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-029-069",
+      "surahNumber": 29,
+      "surahNameAr": "العنكبوت",
+      "surahNameEn": "Al-'Ankabut",
+      "verseHeadAr": "ٱلسَّبِيلَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 28
+    },
+    {
+      "id": "vc-030-070",
+      "surahNumber": 30,
+      "surahNameAr": "الروم",
+      "surahNameEn": "Ar-Rum",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-030-071",
+      "surahNumber": 30,
+      "surahNameAr": "الروم",
+      "surahNameEn": "Ar-Rum",
+      "verseHeadAr": "ٱلْمُجْرِمُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 54
+    },
+    {
+      "id": "vc-031-072",
+      "surahNumber": 31,
+      "surahNameAr": "لقمان",
+      "surahNameEn": "Luqman",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-032-073",
+      "surahNumber": 32,
+      "surahNameAr": "السجدة",
+      "surahNameEn": "As-Sajdah",
+      "verseHeadAr": "الٓمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-032-074",
+      "surahNumber": 32,
+      "surahNameAr": "السجدة",
+      "surahNameEn": "As-Sajdah",
+      "verseHeadAr": "جَدِيدٍۭ",
+      "countedBy": "madani1_only",
+      "madani1Number": 9
+    },
+    {
+      "id": "vc-036-075",
+      "surahNumber": 36,
+      "surahNameAr": "يس",
+      "surahNameEn": "Ya-Sin",
+      "verseHeadAr": "يسٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-037-076",
+      "surahNumber": 37,
+      "surahNameAr": "الصافات",
+      "surahNameEn": "As-Saffat",
+      "verseHeadAr": "لَيَقُولُونَ ﴿١٦٧﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 167,
+      "abuJafarVsShaybahNote": "عدها الكوفي وشيبة آية ولم يعدها أبو جعفر"
+    },
+    {
+      "id": "vc-038-077",
+      "surahNumber": 38,
+      "surahNameAr": "ص",
+      "surahNameEn": "Sad",
+      "verseHeadAr": "ٱلذِّكْرِ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-038-078",
+      "surahNumber": 38,
+      "surahNameAr": "ص",
+      "surahNameEn": "Sad",
+      "verseHeadAr": "أَقُولُ ﴿٨٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 84
+    },
+    {
+      "id": "vc-039-079",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "يَخْتَلِفُونَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 3
+    },
+    {
+      "id": "vc-039-080",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "ٱلدِّينَ ﴿١١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 11
+    },
+    {
+      "id": "vc-039-081",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "دِينِى ﴿١٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 14
+    },
+    {
+      "id": "vc-039-082",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "عِبَادِ ﴿١٧﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 17
+    },
+    {
+      "id": "vc-039-083",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "ٱلْأَنْهَٰرُ",
+      "countedBy": "madani1_only",
+      "madani1Number": 18
+    },
+    {
+      "id": "vc-039-084",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "هَادٍ ﴿٣٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 36
+    },
+    {
+      "id": "vc-039-085",
+      "surahNumber": 39,
+      "surahNameAr": "الزمر",
+      "surahNameEn": "Az-Zumar",
+      "verseHeadAr": "تَعْلَمُونَ ﴿٣٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 39
+    },
+    {
+      "id": "vc-040-086",
+      "surahNumber": 40,
+      "surahNameAr": "غافر",
+      "surahNameEn": "Ghafir",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-040-087",
+      "surahNumber": 40,
+      "surahNameAr": "غافر",
+      "surahNameEn": "Ghafir",
+      "verseHeadAr": "كَٰظِمِينَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 17
+    },
+    {
+      "id": "vc-040-088",
+      "surahNumber": 40,
+      "surahNameAr": "غافر",
+      "surahNameEn": "Ghafir",
+      "verseHeadAr": "يُسْحَبُونَ ﴿٧١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 71
+    },
+    {
+      "id": "vc-040-089",
+      "surahNumber": 40,
+      "surahNameAr": "غافر",
+      "surahNameEn": "Ghafir",
+      "verseHeadAr": "ٱلْحَمِيمِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 71
+    },
+    {
+      "id": "vc-040-090",
+      "surahNumber": 40,
+      "surahNameAr": "غافر",
+      "surahNameEn": "Ghafir",
+      "verseHeadAr": "تُشْرِكُونَ ﴿٧٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 73
+    },
+    {
+      "id": "vc-041-091",
+      "surahNumber": 41,
+      "surahNameAr": "فصلت",
+      "surahNameEn": "Fussilat",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-042-092",
+      "surahNumber": 42,
+      "surahNameAr": "الشورى",
+      "surahNameEn": "Ash-Shura",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-042-093",
+      "surahNumber": 42,
+      "surahNameAr": "الشورى",
+      "surahNameEn": "Ash-Shura",
+      "verseHeadAr": "عٓسٓقٓ ﴿٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 2
+    },
+    {
+      "id": "vc-042-094",
+      "surahNumber": 42,
+      "surahNameAr": "الشورى",
+      "surahNameEn": "Ash-Shura",
+      "verseHeadAr": "كَٱلْأَعْلَٰمِ ﴿٣٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 32
+    },
+    {
+      "id": "vc-043-095",
+      "surahNumber": 43,
+      "surahNameAr": "الزخرف",
+      "surahNameEn": "Az-Zukhruf",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-043-096",
+      "surahNumber": 43,
+      "surahNameAr": "الزخرف",
+      "surahNameEn": "Az-Zukhruf",
+      "verseHeadAr": "مَهِينٌ",
+      "countedBy": "madani1_only",
+      "madani1Number": 51
+    },
+    {
+      "id": "vc-044-097",
+      "surahNumber": 44,
+      "surahNameAr": "الدخان",
+      "surahNameEn": "Ad-Dukhan",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-044-098",
+      "surahNumber": 44,
+      "surahNameAr": "الدخان",
+      "surahNameEn": "Ad-Dukhan",
+      "verseHeadAr": "لَيَقُولُونَ ﴿٣٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 34
+    },
+    {
+      "id": "vc-044-099",
+      "surahNumber": 44,
+      "surahNameAr": "الدخان",
+      "surahNameEn": "Ad-Dukhan",
+      "verseHeadAr": "ٱلْبُطُونِ ﴿٤٥﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 45
+    },
+    {
+      "id": "vc-045-100",
+      "surahNumber": 45,
+      "surahNameAr": "الجاثية",
+      "surahNameEn": "Al-Jathiyah",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-046-101",
+      "surahNumber": 46,
+      "surahNameAr": "الأحقاف",
+      "surahNameEn": "Al-Ahqaf",
+      "verseHeadAr": "حمٓ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-047-102",
+      "surahNumber": 47,
+      "surahNameAr": "محمد",
+      "surahNameEn": "Muhammad",
+      "verseHeadAr": "أَوْزَارَهَا",
+      "countedBy": "madani1_only",
+      "madani1Number": 4
+    },
+    {
+      "id": "vc-052-103",
+      "surahNumber": 52,
+      "surahNameAr": "الطور",
+      "surahNameEn": "At-Tur",
+      "verseHeadAr": "وَٱلطُّورِ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-052-104",
+      "surahNumber": 52,
+      "surahNameAr": "الطور",
+      "surahNameEn": "At-Tur",
+      "verseHeadAr": "دَعًّا ﴿١٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 13
+    },
+    {
+      "id": "vc-053-105",
+      "surahNumber": 53,
+      "surahNameAr": "النجم",
+      "surahNameEn": "An-Najm",
+      "verseHeadAr": "شَيْـًٔا ﴿٢٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 28
+    },
+    {
+      "id": "vc-055-106",
+      "surahNumber": 55,
+      "surahNameAr": "الرحمن",
+      "surahNameEn": "Ar-Rahman",
+      "verseHeadAr": "ٱلرَّحْمَٰنُ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-055-107",
+      "surahNumber": 55,
+      "surahNameAr": "الرحمن",
+      "surahNameEn": "Ar-Rahman",
+      "verseHeadAr": "خَلَقَ ٱلْإِنسَٰنَ ﴿٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 3
+    },
+    {
+      "id": "vc-055-108",
+      "surahNumber": 55,
+      "surahNameAr": "الرحمن",
+      "surahNameEn": "Ar-Rahman",
+      "verseHeadAr": "مِّن نَّارٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 33
+    },
+    {
+      "id": "vc-056-109",
+      "surahNumber": 56,
+      "surahNameAr": "الواقعة",
+      "surahNameEn": "Al-Waqi'ah",
+      "verseHeadAr": "فَأَصْحَٰبُ ٱلْمَيْمَنَةِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 8
+    },
+    {
+      "id": "vc-056-110",
+      "surahNumber": 56,
+      "surahNameAr": "الواقعة",
+      "surahNameEn": "Al-Waqi'ah",
+      "verseHeadAr": "وَأَصْحَٰبُ ٱلْمَشْـَٔمَةِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 10
+    },
+    {
+      "id": "vc-056-111",
+      "surahNumber": 56,
+      "surahNameAr": "الواقعة",
+      "surahNameEn": "Al-Waqi'ah",
+      "verseHeadAr": "تَأْثِيمًا ﴿٢٥﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 25
+    },
+    {
+      "id": "vc-056-112",
+      "surahNumber": 56,
+      "surahNameAr": "الواقعة",
+      "surahNameEn": "Al-Waqi'ah",
+      "verseHeadAr": "وَأَصْحَٰبُ ٱلْيَمِينِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 28
+    },
+    {
+      "id": "vc-056-113",
+      "surahNumber": 56,
+      "surahNameAr": "الواقعة",
+      "surahNameEn": "Al-Waqi'ah",
+      "verseHeadAr": "وَأَصْحَٰبُ ٱلشِّمَالِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 43
+    },
+    {
+      "id": "vc-057-114",
+      "surahNumber": 57,
+      "surahNameAr": "الحديد",
+      "surahNameEn": "Al-Hadid",
+      "verseHeadAr": "ٱلْعَذَابُ ﴿١٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 13
+    },
+    {
+      "id": "vc-065-115",
+      "surahNumber": 65,
+      "surahNameAr": "الطلاق",
+      "surahNameEn": "At-Talaq",
+      "verseHeadAr": "مَخْرَجًا ﴿٢﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 2
+    },
+    {
+      "id": "vc-065-116",
+      "surahNumber": 65,
+      "surahNameAr": "الطلاق",
+      "surahNameEn": "At-Talaq",
+      "verseHeadAr": "ٱلْأَلْبَٰبِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 9
+    },
+    {
+      "id": "vc-069-117",
+      "surahNumber": 69,
+      "surahNameAr": "الحاقة",
+      "surahNameEn": "Al-Haqqah",
+      "verseHeadAr": "ٱلْحَآقَّةُ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-069-118",
+      "surahNumber": 69,
+      "surahNameAr": "الحاقة",
+      "surahNameEn": "Al-Haqqah",
+      "verseHeadAr": "بِشِمَالِهِۦ",
+      "countedBy": "madani1_only",
+      "madani1Number": 24
+    },
+    {
+      "id": "vc-071-119",
+      "surahNumber": 71,
+      "surahNameAr": "نوح",
+      "surahNameEn": "Nuh",
+      "verseHeadAr": "سُوَاعًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 23
+    },
+    {
+      "id": "vc-071-120",
+      "surahNumber": 71,
+      "surahNameAr": "نوح",
+      "surahNameEn": "Nuh",
+      "verseHeadAr": "وَنَسْرًا ﴿٢٣﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 23
+    },
+    {
+      "id": "vc-071-121",
+      "surahNumber": 71,
+      "surahNameAr": "نوح",
+      "surahNameEn": "Nuh",
+      "verseHeadAr": "كَثِيرًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 24
+    },
+    {
+      "id": "vc-071-122",
+      "surahNumber": 71,
+      "surahNameAr": "نوح",
+      "surahNameEn": "Nuh",
+      "verseHeadAr": "نَارًا",
+      "countedBy": "madani1_only",
+      "madani1Number": 26
+    },
+    {
+      "id": "vc-075-123",
+      "surahNumber": 75,
+      "surahNameAr": "القيامة",
+      "surahNameEn": "Al-Qiyamah",
+      "verseHeadAr": "لِتَعْجَلَ بِهِۦٓ ﴿١٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 16
+    },
+    {
+      "id": "vc-079-124",
+      "surahNumber": 79,
+      "surahNameAr": "النازعات",
+      "surahNameEn": "An-Nazi'at",
+      "verseHeadAr": "ٱلْحَيَوٰةَ ٱلدُّنْيَا ﴿٣٨﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 38
+    },
+    {
+      "id": "vc-080-125",
+      "surahNumber": 80,
+      "surahNameAr": "عبس",
+      "surahNameEn": "'Abasa",
+      "verseHeadAr": "طَعَامِهِۦٓ ﴿٢٤﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 24,
+      "abuJafarVsShaybahNote": "عدها الكوفي آية ولم يعدها المدني الأول عن أبي جعفر خلافًا لشيبة"
+    },
+    {
+      "id": "vc-081-126",
+      "surahNumber": 81,
+      "surahNameAr": "التكوير",
+      "surahNameEn": "At-Takwir",
+      "verseHeadAr": "تَذْهَبُونَ ﴿٢٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 26,
+      "abuJafarVsShaybahNote": "عدها الكوفي آية ولم يعدها المدني الأول عن أبي جعفر خلافًا لشيبة"
+    },
+    {
+      "id": "vc-086-127",
+      "surahNumber": 86,
+      "surahNameAr": "الطارق",
+      "surahNameEn": "At-Tariq",
+      "verseHeadAr": "كَيْدًا ﴿١٥﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 15
+    },
+    {
+      "id": "vc-089-128",
+      "surahNumber": 89,
+      "surahNameAr": "الفجر",
+      "surahNameEn": "Al-Fajr",
+      "verseHeadAr": "وَنَعَّمَهُۥ",
+      "countedBy": "madani1_only",
+      "madani1Number": 15
+    },
+    {
+      "id": "vc-089-129",
+      "surahNumber": 89,
+      "surahNameAr": "الفجر",
+      "surahNameEn": "Al-Fajr",
+      "verseHeadAr": "رِزْقَهُۥ",
+      "countedBy": "madani1_only",
+      "madani1Number": 17
+    },
+    {
+      "id": "vc-089-130",
+      "surahNumber": 89,
+      "surahNameAr": "الفجر",
+      "surahNameEn": "Al-Fajr",
+      "verseHeadAr": "يَوْمَئِذٍۭ بِجَهَنَّمَ",
+      "countedBy": "madani1_only",
+      "madani1Number": 25
+    },
+    {
+      "id": "vc-089-131",
+      "surahNumber": 89,
+      "surahNameAr": "الفجر",
+      "surahNameEn": "Al-Fajr",
+      "verseHeadAr": "عِبَٰدِى ﴿٢٩﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 29
+    },
+    {
+      "id": "vc-091-132",
+      "surahNumber": 91,
+      "surahNameAr": "الشمس",
+      "surahNameEn": "Ash-Shams",
+      "verseHeadAr": "فَعَقَرُوهَا",
+      "countedBy": "madani1_only",
+      "madani1Number": 14
+    },
+    {
+      "id": "vc-096-133",
+      "surahNumber": 96,
+      "surahNameAr": "العلق",
+      "surahNameEn": "Al-'Alaq",
+      "verseHeadAr": "يَنتَهِ",
+      "countedBy": "madani1_only",
+      "madani1Number": 15
+    },
+    {
+      "id": "vc-101-134",
+      "surahNumber": 101,
+      "surahNameAr": "القارعة",
+      "surahNameEn": "Al-Qari'ah",
+      "verseHeadAr": "ٱلْقَارِعَةُ ﴿١﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 1
+    },
+    {
+      "id": "vc-106-135",
+      "surahNumber": 106,
+      "surahNameAr": "قريش",
+      "surahNameEn": "Quraysh",
+      "verseHeadAr": "مِّن جُوعٍ",
+      "countedBy": "madani1_only",
+      "madani1Number": 4
+    },
+    {
+      "id": "vc-107-136",
+      "surahNumber": 107,
+      "surahNameAr": "الماعون",
+      "surahNameEn": "Al-Ma'un",
+      "verseHeadAr": "يُرَآءُونَ ﴿٦﴾",
+      "countedBy": "kufi_only",
+      "kufiNumber": 6
+    }
+  ]
+}

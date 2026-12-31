@@ -1,0 +1,354 @@
+[
+  {
+    "id": "taf-01",
+    "surahLabelAr": "حيث ورد",
+    "surahNumber": 0,
+    "ayahRef": "Throughout the Quran",
+    "wordAr": "باب ٱلنَّبِىٓءُ وجميع ما ورد منها",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: بالهمز عدا (لِلنَّبِىِّ إِنْ) [الأحزاب: ٥٠]، (ٱلنَّبِىِّ إِلَّا) [الأحزاب: ٥١]، لقالون وصلًا والباقون بلا همز",
+    "explanationEn": "All forms of an-Nabi' / an-Nubuwwah read with hamzah (creating Madd Muttasil)",
+    "secondaryBracketEn": "Except in Al-Ahzab 50 & 53 in continuous recitation (wasl), where Qaloon reads with doubled ya' like Hafs [waqf returns to hamzah].",
+    "footnoteIds": [
+      "fn-nabi-two-exceptions"
+    ]
+  },
+  {
+    "id": "taf-02",
+    "surahLabelAr": "البقرة",
+    "surahNumber": 2,
+    "ayahRef": "Al-Baqarah 214",
+    "wordAr": "يَقُولُ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم اللام، والباقون بالفتح",
+    "explanationEn": "Reads yaqulu (يَقُولُ) with dammah (indicative) instead of fathah."
+  },
+  {
+    "id": "taf-03",
+    "surahLabelAr": "البقرة",
+    "surahNumber": 2,
+    "ayahRef": "Al-Baqarah 246",
+    "wordAr": "عَسِيتُمْ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: كسر السين، والباقون بالفتح",
+    "explanationEn": "Reads 'asitum (عَسِيتُمْ) with kasrah on the sin instead of fathah."
+  },
+  {
+    "id": "taf-04",
+    "surahLabelAr": "البقرة",
+    "surahNumber": 2,
+    "ayahRef": "Al-Baqarah 280",
+    "wordAr": "مَيْسُرَةٍ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم السين، والباقون بالفتح",
+    "explanationEn": "Reads maysuratin (مَيْسُرَةٍ) with dammah on the sin instead of fathah."
+  },
+  {
+    "id": "taf-05",
+    "surahLabelAr": "آل عمران",
+    "surahNumber": 3,
+    "ayahRef": "Aal 'Imran 176",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي والباقون بفتح الياء وضم الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay (Form IV), instead of yahzunka."
+  },
+  {
+    "id": "taf-06",
+    "surahLabelAr": "آل عمران",
+    "surahNumber": 3,
+    "ayahRef": "Aal 'Imran 188",
+    "wordAr": "يَحْسِبَنَّ / تَحْسِبَنَّهُم",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: بالياء وكسر السين — بالتاء وكسر السين",
+    "explanationEn": "Reads yahsibanna / tahsibannahum with kasrah on the sin."
+  },
+  {
+    "id": "taf-07",
+    "surahLabelAr": "النساء",
+    "surahNumber": 4,
+    "ayahRef": "An-Nisa' 40",
+    "wordAr": "حَسَنَةٌ / يُضَٰعِفْهَا",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: تنوين ضم في حسنة، مع المد والتخفيف في يضاعفها",
+    "explanationEn": "Reads hasanatun (حَسَنَةٌ) in the nominative (raf') and yuda'ifha with alif and lightened 'ayn."
+  },
+  {
+    "id": "taf-08",
+    "surahLabelAr": "النساء",
+    "surahNumber": 4,
+    "ayahRef": "An-Nisa' 154",
+    "wordAr": "تَعَدُّواْ",
+    "attributableTo": "qaloon",
+    "explanationAr": "قالون: اختلاس فتحة العين وتشديد الدال",
+    "explanationEn": "Qaloon uniquely reads ta'addu (تَعَدُّوا) with ikhtilas (rapid partial pronunciation) of the 'ayn's fathah and doubled dal.",
+    "secondaryBracketEn": "or: full sukun on the 'ayn (تَعْدُّوا)",
+    "footnoteIds": [
+      "fn-ikhtilas-iskan-taysir"
+    ]
+  },
+  {
+    "id": "taf-09",
+    "surahLabelAr": "المائدة",
+    "surahNumber": 5,
+    "ayahRef": "Al-Ma'idah 41",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-10",
+    "surahLabelAr": "المائدة",
+    "surahNumber": 5,
+    "ayahRef": "Al-Ma'idah 45",
+    "wordAr": "وَٱلْأُذْنَ / بِٱلْأُذْنِ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان الذال فيهما، والباقون بالضم",
+    "explanationEn": "Reads wal-udhna / bil-udhni with sukun on the dhal instead of dammah."
+  },
+  {
+    "id": "taf-11",
+    "surahLabelAr": "المائدة",
+    "surahNumber": 5,
+    "ayahRef": "Al-Ma'idah 119",
+    "wordAr": "يَوْمَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: فتح الميم، والباقون بالضم",
+    "explanationEn": "Reads yawma (يَوْمَ) with fathah (accusative) instead of dammah."
+  },
+  {
+    "id": "taf-12",
+    "surahLabelAr": "الأنعام",
+    "surahNumber": 6,
+    "ayahRef": "Al-An'am 33",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-13",
+    "surahLabelAr": "الأعراف",
+    "surahNumber": 7,
+    "ayahRef": "Al-A'raf 32",
+    "wordAr": "خَالِصَةٌ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: تنوين ضم، والباقون بالنصب",
+    "explanationEn": "Reads khalisatun (خَالِصَةٌ) with nominative tanwin instead of accusative."
+  },
+  {
+    "id": "taf-14",
+    "surahLabelAr": "الأعراف",
+    "surahNumber": 7,
+    "ayahRef": "Al-A'raf 105",
+    "wordAr": "عَلَىَّ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: بياء المتكلم مفتوحة مشددة والباقون بألف بعد اللام",
+    "explanationEn": "Reads 'alayya (عَلَيَّ) with doubled open first-person ya' instead of 'ala (عَلَىٰ)."
+  },
+  {
+    "id": "taf-15",
+    "surahLabelAr": "الأعراف",
+    "surahNumber": 7,
+    "ayahRef": "Al-A'raf 141",
+    "wordAr": "يَقْتُلُونَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: فتح الياء وإسكان القاف وضم التاء مخففة، والباقون بضم الياء وفتح القاف وكسر التاء مشددة",
+    "explanationEn": "Reads yaqtuluna (يَقْتُلُونَ) in Form I (open ya', sakin qaf, lightened ta') instead of yuqattiluna."
+  },
+  {
+    "id": "taf-16",
+    "surahLabelAr": "الأعراف",
+    "surahNumber": 7,
+    "ayahRef": "Al-A'raf 188",
+    "wordAr": "أَنَا إِلَّا",
+    "attributableTo": "qaloon",
+    "explanationAr": "قالون: وصلًا إثبات الألف ومدها كمنفصل والباقون بحذفها وهو الوجه الثاني لقالون",
+    "explanationEn": "Qaloon affirms the alif of ana (أَنَا إِلَّا) in wasl before kasrah hamzah as Madd Munfasil (2 counts).",
+    "secondaryBracketEn": "or: Tawassut (4 counts), or dropping the alif like Hafs",
+    "footnoteIds": [
+      "fn-ana-kasrah"
+    ]
+  },
+  {
+    "id": "taf-17",
+    "surahLabelAr": "الأعراف",
+    "surahNumber": 7,
+    "ayahRef": "Al-A'raf 193",
+    "wordAr": "يَتْبَعُوكُمْ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: تخفيف التاء ساكنة وفتح الباء والباقون بفتح التاء مشددة وكسر الباء",
+    "explanationEn": "Reads yatba'ukum (يَتْبَعُوكُمْ) with sakin lightened ta' and open ba' instead of yattabi'ukum."
+  },
+  {
+    "id": "taf-18",
+    "surahLabelAr": "التوبة",
+    "surahNumber": 9,
+    "ayahRef": "At-Tawbah 61",
+    "wordAr": "أُذْنٌ / أُذْنُ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان الذال، والباقون بالضم",
+    "explanationEn": "Reads udhnun / udhnu (أُذْنٌ / أُذْنُ) with sukun on the dhal instead of dammah."
+  },
+  {
+    "id": "taf-19",
+    "surahLabelAr": "يونس",
+    "surahNumber": 10,
+    "ayahRef": "Yunus 65",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-20",
+    "surahLabelAr": "الحجر",
+    "surahNumber": 15,
+    "ayahRef": "Al-Hijr 54",
+    "wordAr": "تُبَشِّرُونِ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: كسر النون مخففة",
+    "explanationEn": "Reads tubashshiruni (تُبَشِّرُونِ) with kasrah on a single lightened nun."
+  },
+  {
+    "id": "taf-21",
+    "surahLabelAr": "النحل",
+    "surahNumber": 16,
+    "ayahRef": "An-Nahl 27",
+    "wordAr": "تُشَٰٓقُّونِ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: كسر النون، والباقون بفتحها",
+    "explanationEn": "Reads tushaqqooni (تُشَاقُّونِ) with kasrah on the nun instead of fathah."
+  },
+  {
+    "id": "taf-22",
+    "surahLabelAr": "يوسف",
+    "surahNumber": 12,
+    "ayahRef": "Yusuf 13",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-23",
+    "surahLabelAr": "المؤمنون",
+    "surahNumber": 23,
+    "ayahRef": "Al-Mu'minun 67",
+    "wordAr": "تُهْجِرُونَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم التاء وكسر الجيم والباقون بفتح التاء وضم الجيم",
+    "explanationEn": "Reads tuhjiruna (تُهْجِرُونَ) with dammah on ta' and kasrah on jim (Form IV) instead of tahjuruna."
+  },
+  {
+    "id": "taf-24",
+    "surahLabelAr": "النور",
+    "surahNumber": 24,
+    "ayahRef": "An-Nur 9",
+    "wordAr": "أَنْ / غَضِبَ / ٱللَّهُ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان النون وكسر الضاد وفتح الباء وضم الهاء",
+    "explanationEn": "Reads an ghadiba Allahu (أَنْ غَضِبَ اللَّهُ) with lightened sakin nun, kasrah on dad, open ba', and nominative Allahu."
+  },
+  {
+    "id": "taf-25",
+    "surahLabelAr": "الشعراء",
+    "surahNumber": 26,
+    "ayahRef": "Ash-Shu'ara' 224",
+    "wordAr": "يَتْبَعُهُمُ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان التاء وفتح الباء والباقون بتشديد التاء مفتوحة وكسر الياء",
+    "explanationEn": "Reads yatba'uhumu (يَتْبَعُهُمُ) with sakin lightened ta' and open ba' instead of yattabi'uhumu."
+  },
+  {
+    "id": "taf-26",
+    "surahLabelAr": "لقمان",
+    "surahNumber": 31,
+    "ayahRef": "Luqman 7",
+    "wordAr": "أُذْنَيْهِ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان الذال، والباقون بالضم",
+    "explanationEn": "Reads udhnayhi (أُذْنَيْهِ) with sukun on the dhal instead of dammah."
+  },
+  {
+    "id": "taf-27",
+    "surahLabelAr": "لقمان",
+    "surahNumber": 31,
+    "ayahRef": "Luqman 23",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-28",
+    "surahLabelAr": "يس",
+    "surahNumber": 36,
+    "ayahRef": "Ya-Sin 76",
+    "wordAr": "يُحْزِنكَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم الياء وكسر الزاي",
+    "explanationEn": "Reads yuhzinka (يُحْزِنكَ) with dammah on ya' and kasrah on zay."
+  },
+  {
+    "id": "taf-29",
+    "surahLabelAr": "الشورى",
+    "surahNumber": 42,
+    "ayahRef": "Ash-Shura 51",
+    "wordAr": "يُرْسِلُ / فَيُوحِى",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: ضم اللام، وإسكان الياء والباقون بفتحهما",
+    "explanationEn": "Reads yursilu fa-yuhi (يُرْسِلُ فَيُوحِي) with dammah on lam and sakin ya' instead of subjunctive fathah."
+  },
+  {
+    "id": "taf-30",
+    "surahLabelAr": "محمد",
+    "surahNumber": 47,
+    "ayahRef": "Muhammad 22",
+    "wordAr": "عَسِيتُمْ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: كسر السين، والباقون بفتحها",
+    "explanationEn": "Reads 'asitum (عَسِيتُمْ) with kasrah on the sin instead of fathah."
+  },
+  {
+    "id": "taf-31",
+    "surahLabelAr": "الحاقة",
+    "surahNumber": 69,
+    "ayahRef": "Al-Haqqah 12",
+    "wordAr": "أُذْنٌ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: إسكان الذال، والباقون بضمها",
+    "explanationEn": "Reads udhnun (أُذْنٌ) with sukun on the dhal instead of dammah."
+  },
+  {
+    "id": "taf-32",
+    "surahLabelAr": "المدثر",
+    "surahNumber": 74,
+    "ayahRef": "Al-Muddaththir 56",
+    "wordAr": "تَذْكُرُونَ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: بالتاء، والباقون بالياء",
+    "explanationEn": "Reads tadhkuruna (تَذْكُرُونَ) with second-person ta' instead of third-person ya'."
+  },
+  {
+    "id": "taf-33",
+    "surahLabelAr": "البروج",
+    "surahNumber": 85,
+    "ayahRef": "Al-Buruj 22",
+    "wordAr": "مَّحْفُوظٌ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: تنوين ضم، والباقون بالكسر",
+    "explanationEn": "Reads mahfuzun (مَحْفُوظٌ) in the nominative (dammatan) instead of genitive (kasratan)."
+  },
+  {
+    "id": "taf-34",
+    "surahLabelAr": "الغاشية",
+    "surahNumber": 88,
+    "ayahRef": "Al-Ghashiyah 11",
+    "wordAr": "تُسْمَعُ",
+    "attributableTo": "nafi",
+    "explanationAr": "نافع: بالتاء المضمومة",
+    "explanationEn": "Reads tusma'u (تُسْمَعُ) in the passive feminine with dammah on ta'."
+  }
+]
