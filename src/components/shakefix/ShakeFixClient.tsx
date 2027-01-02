@@ -218,7 +218,27 @@ function compressFile(file: File, maxDim = 920, quality = 0.72): Promise<string>
   });
 }
 
-function makeThumbnail(sourceCanvas: HTMLCanvasElement, maxW = 340): string {
+function encodeCanvasUnderLimit(sourceCanvas: HTMLCanvasElement, maxChars = 540000): string {
+  const qualities = [0.78, 0.68, 0.58, 0.48, 0.38];
+  for (const q of qualities) {
+    const out = sourceCanvas.toDataURL('image/jpeg', q);
+    if (out.length <= maxChars) return out;
+  }
+  const scales = [0.82, 0.66, 0.5];
+  for (const s of scales) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(sourceCanvas.width * s));
+    c.height = Math.max(1, Math.round(sourceCanvas.height * s));
+    const ctx = c.getContext('2d');
+    if (!ctx) continue;
+    ctx.drawImage(sourceCanvas, 0, 0, c.width, c.height);
+    const out = c.toDataURL('image/jpeg', 0.6);
+    if (out.length <= maxChars) return out;
+  }
+  return sourceCanvas.toDataURL('image/jpeg', 0.35);
+}
+
+function makeThumbnail(sourceCanvas: HTMLCanvasElement, maxW = 340, maxChars = 72000): string {
   const scale = Math.min(1, maxW / Math.max(1, sourceCanvas.width));
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(sourceCanvas.width * scale));
@@ -226,7 +246,11 @@ function makeThumbnail(sourceCanvas: HTMLCanvasElement, maxW = 340): string {
   const ctx = c.getContext('2d');
   if (!ctx) return '';
   ctx.drawImage(sourceCanvas, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.58);
+  for (const q of [0.58, 0.44, 0.32]) {
+    const out = c.toDataURL('image/jpeg', q);
+    if (out.length <= maxChars) return out;
+  }
+  return c.toDataURL('image/jpeg', 0.25);
 }
 
 export function getShakeFixEnabled(): boolean {
@@ -771,8 +795,8 @@ export function ShakeFixClient({
     setStatusMsg(null);
     try {
       const canvas = canvasRef.current;
-      const screenshotDataUrl = canvas ? canvas.toDataURL('image/jpeg', 0.76) : shotUrl;
-      const thumbnailDataUrl = canvas ? makeThumbnail(canvas, 340) : '';
+      const screenshotDataUrl = canvas ? encodeCanvasUnderLimit(canvas, 540000) : shotUrl;
+      const thumbnailDataUrl = canvas ? makeThumbnail(canvas, 340, 72000) : '';
       const targetUrl = `${endpoint.replace(/\/$/, '')}/api/v1/reports`;
 
       const res = await fetch(targetUrl, {
