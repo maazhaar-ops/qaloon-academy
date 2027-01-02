@@ -363,6 +363,49 @@ export function ShakeFixClient({
     setDescription('');
     setAttachments([]);
 
+    const vw = Math.max(1, Math.round(window.innerWidth));
+    const vh = Math.max(1, Math.round(window.innerHeight));
+    const scrollX = Math.round(window.scrollX || document.documentElement.scrollLeft || 0);
+    const scrollY = Math.round(window.scrollY || document.documentElement.scrollTop || 0);
+    const docW = Math.max(
+      vw,
+      Math.round(document.documentElement.scrollWidth),
+      Math.round(document.body.scrollWidth)
+    );
+    const docH = Math.max(
+      vh,
+      Math.round(document.documentElement.scrollHeight),
+      Math.round(document.body.scrollHeight)
+    );
+    const pinnedLiveEls: HTMLElement[] = [];
+
+    const resolveViewportBackground = (): string => {
+      const isTransparent = (c: string) =>
+        !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
+      const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+      if (!isTransparent(bodyBg)) return bodyBg;
+      const htmlBg = window.getComputedStyle(document.documentElement).backgroundColor;
+      if (!isTransparent(htmlBg)) return htmlBg;
+      return '#ffffff';
+    };
+
+    const hasScrollableAncestor = (el: HTMLElement): boolean => {
+      let parent = el.parentElement;
+      while (parent && parent !== document.body && parent !== document.documentElement) {
+        const cs = window.getComputedStyle(parent);
+        const oy = cs.overflowY;
+        const ox = cs.overflowX;
+        if (
+          ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && parent.scrollHeight > parent.clientHeight) ||
+          ((ox === 'auto' || ox === 'scroll' || ox === 'overlay') && parent.scrollWidth > parent.clientWidth)
+        ) {
+          return true;
+        }
+        parent = parent.parentElement;
+      }
+      return false;
+    };
+
     let captured = '';
     try {
       const liveSelects = Array.from(document.body.querySelectorAll('select')).filter(
@@ -375,9 +418,41 @@ export function ShakeFixClient({
         (el) => !el.closest('[data-shakefix-ignore="true"]')
       );
 
+      const stickyRects = new Map<string, { top: number; left: number; width: number; height: number }>();
+      if (scrollX !== 0 || scrollY !== 0) {
+        const allEls = document.body.querySelectorAll('*');
+        let pinIdx = 0;
+        for (let i = 0; i < allEls.length; i++) {
+          const el = allEls[i];
+          if (!(el instanceof HTMLElement)) continue;
+          if (el.closest('[data-shakefix-ignore="true"]')) continue;
+          if (window.getComputedStyle(el).position !== 'sticky') continue;
+          if (hasScrollableAncestor(el)) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) continue;
+          if (rect.bottom <= 0 || rect.top >= vh || rect.right <= 0 || rect.left >= vw) continue;
+          const key = String(pinIdx++);
+          el.setAttribute('data-sf-sticky-pin', key);
+          pinnedLiveEls.push(el);
+          stickyRects.set(key, {
+            top: rect.top,
+            left: rect.left,
+            width: rect.width,
+            height: rect.height,
+          });
+        }
+      }
+
+      const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1.5), 1080 / vw);
       captured = await domToJpeg(document.body, {
-        quality: 0.72,
-        scale: Math.min(1.5, 1080 / Math.max(1, window.innerWidth)),
+        width: vw,
+        height: vh,
+        quality: 0.78,
+        scale,
+        backgroundColor: resolveViewportBackground(),
+        features: {
+          restoreScrollPosition: true,
+        },
         filter: (node) => {
           if (node instanceof HTMLElement && node.getAttribute('data-shakefix-ignore') === 'true') {
             return false;
@@ -386,6 +461,42 @@ export function ShakeFixClient({
         },
         onCloneNode: (cloned) => {
           if (!(cloned instanceof HTMLElement)) return;
+
+          // Keep full document layout intact inside the vw x vh foreignObject and shift to current scroll
+          cloned.style.setProperty('width', `${docW}px`, 'important');
+          cloned.style.setProperty('height', `${docH}px`, 'important');
+          cloned.style.setProperty('min-height', `${docH}px`, 'important');
+          cloned.style.setProperty('overflow', 'visible', 'important');
+          cloned.style.setProperty('margin', '0', 'important');
+          if (scrollX !== 0 || scrollY !== 0) {
+            cloned.style.setProperty('position', 'relative', 'important');
+            cloned.style.setProperty('left', `${-scrollX}px`, 'important');
+            cloned.style.setProperty('top', `${-scrollY}px`, 'important');
+          }
+
+          // Pin currently visible sticky headers/bars to their live viewport coordinates
+          // while keeping an invisible in-flow placeholder so content beneath never shifts.
+          if (stickyRects.size > 0) {
+            cloned.querySelectorAll('[data-sf-sticky-pin]').forEach((node) => {
+              if (!(node instanceof HTMLElement)) return;
+              const key = node.getAttribute('data-sf-sticky-pin') || '';
+              const rect = stickyRects.get(key);
+              node.removeAttribute('data-sf-sticky-pin');
+              if (!rect) return;
+              const fixedCopy = node.cloneNode(true) as HTMLElement;
+              node.style.setProperty('visibility', 'hidden', 'important');
+              fixedCopy.style.setProperty('position', 'fixed', 'important');
+              fixedCopy.style.setProperty('top', `${rect.top}px`, 'important');
+              fixedCopy.style.setProperty('left', `${rect.left}px`, 'important');
+              fixedCopy.style.setProperty('right', 'auto', 'important');
+              fixedCopy.style.setProperty('bottom', 'auto', 'important');
+              fixedCopy.style.setProperty('width', `${rect.width}px`, 'important');
+              fixedCopy.style.setProperty('height', `${rect.height}px`, 'important');
+              fixedCopy.style.setProperty('margin', '0', 'important');
+              cloned.appendChild(fixedCopy);
+            });
+          }
+
           const liveSelectById = new Map<string, HTMLSelectElement>();
           liveSelects.forEach((s) => {
             if (s.id) liveSelectById.set(s.id, s);
@@ -435,17 +546,19 @@ export function ShakeFixClient({
       });
     } catch {
       const fallback = document.createElement('canvas');
-      fallback.width = 720;
-      fallback.height = 1280;
+      fallback.width = vw;
+      fallback.height = vh;
       const ctx = fallback.getContext('2d');
       if (ctx) {
         ctx.fillStyle = '#fafaf9';
-        ctx.fillRect(0, 0, 720, 1280);
+        ctx.fillRect(0, 0, vw, vh);
         ctx.fillStyle = '#18181b';
-        ctx.font = 'bold 28px sans-serif';
-        ctx.fillText('Screen capture unavailable', 48, 120);
+        ctx.font = 'bold 24px sans-serif';
+        ctx.fillText('Screen capture unavailable', 32, 96);
       }
-      captured = fallback.toDataURL('image/jpeg', 0.7);
+      captured = fallback.toDataURL('image/jpeg', 0.76);
+    } finally {
+      pinnedLiveEls.forEach((el) => el.removeAttribute('data-sf-sticky-pin'));
     }
 
     const diag = await gatherDiagnostics();
@@ -747,9 +860,9 @@ export function ShakeFixClient({
               </button>
             </div>
 
-            <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto md:grid-cols-[1fr_340px] md:overflow-hidden">
+            <div className="block min-h-0 flex-1 overflow-y-auto md:grid md:grid-cols-[1fr_340px] md:overflow-hidden">
               {/* Canvas Stage */}
-              <div className="flex min-h-[300px] flex-col gap-2 bg-stone-900 p-3">
+              <div className="flex flex-col gap-2 bg-stone-900 p-3 md:min-h-0">
                 <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-stone-800 p-1.5">
                   {toolItems.map((item) => (
                     <button
@@ -795,13 +908,13 @@ export function ShakeFixClient({
                   </div>
                 </div>
 
-                <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-1">
                   <canvas
                     ref={canvasRef}
                     onPointerDown={handlePointerDown}
                     onPointerMove={handlePointerMove}
                     onPointerUp={handlePointerUp}
-                    className="max-h-full max-w-full cursor-crosshair touch-none rounded-lg bg-white shadow-xl"
+                    className="block h-auto w-auto max-h-[72vh] max-w-full cursor-crosshair touch-none rounded-lg bg-white shadow-xl md:max-h-full"
                   />
                 </div>
               </div>
@@ -809,7 +922,7 @@ export function ShakeFixClient({
               {/* Report Form */}
               <form
                 onSubmit={(e) => void handleSubmit(e)}
-                className="flex flex-col gap-3 overflow-y-auto border-t border-stone-200 bg-white p-4 md:border-t-0 md:border-l"
+                className="flex flex-col gap-3 border-t border-stone-200 bg-white p-4 md:overflow-y-auto md:border-t-0 md:border-l"
               >
                 <div>
                   <span className="mb-1.5 block text-[11px] font-bold tracking-wider text-stone-500 uppercase">
