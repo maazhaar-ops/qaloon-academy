@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import type { CourseUnit } from '@/types/qaloon';
 import { useCourseStore } from '@/store/use-course-store';
 import { FootnoteListSection } from '@/components/scholarly/ScholarlyAnnotation';
+import { shuffleWithSeed } from '@/lib/quiz/shuffle';
 
 export function UnitQuizPlayer({ unit }: { unit: CourseUnit }) {
   const [idx, setIdx] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -22,6 +24,11 @@ export function UnitQuizPlayer({ unit }: { unit: CourseUnit }) {
 
   const q = unit.masteryQuiz[idx];
   const total = unit.masteryQuiz.length;
+
+  const shuffledOptions = useMemo(
+    () => (q ? shuffleWithSeed(q.options, `${unit.id}:${q.id}:${attempt}`) : []),
+    [unit.id, q, attempt]
+  );
 
   function choose(optId: string) {
     if (selected) return;
@@ -44,6 +51,7 @@ export function UnitQuizPlayer({ unit }: { unit: CourseUnit }) {
 
   function restart() {
     setIdx(0);
+    setAttempt((a) => a + 1);
     setSelected(null);
     setCorrectCount(0);
     setFinished(false);
@@ -155,7 +163,7 @@ export function UnitQuizPlayer({ unit }: { unit: CourseUnit }) {
         )}
 
         <div className="mt-4 space-y-2.5">
-          {q.options.map((opt) => {
+          {shuffledOptions.map((opt) => {
             const isChosen = selected === opt.id;
             const isCorrect = opt.id === q.correctOptionId;
             let bg = 'var(--bg-surface)';

@@ -16,5 +16,5 @@ export default async function UnitQuizPage({
   if (!unit) {
     notFound();
   }
-  return <UnitQuizPlayer unit={unit} />;
+  return <UnitQuizPlayer key={unit.id} unit={unit} />;
 }

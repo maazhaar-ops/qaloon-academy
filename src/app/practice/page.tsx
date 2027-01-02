@@ -17,6 +17,7 @@ import {
   FootnoteBadge,
   SecondaryBracketPill,
 } from '@/components/scholarly/ScholarlyAnnotation';
+import { shuffleWithSeed } from '@/lib/quiz/shuffle';
 
 export default function PracticePage() {
   const [tab, setTab] = useState<'srs' | 'reading' | 'tahrir'>('srs');
@@ -70,6 +71,11 @@ export default function PracticePage() {
   }
 
   const rc = PRACTICE_READING_CHALLENGES[rcIdx % PRACTICE_READING_CHALLENGES.length];
+  const rcCycle = Math.floor(rcIdx / PRACTICE_READING_CHALLENGES.length);
+  const rcOptions = useMemo(
+    () => shuffleWithSeed(rc.options, `qaloon-drill:${rc.id}:${rcCycle}`),
+    [rc, rcCycle]
+  );
   function pickReading(optId: string) {
     if (rcChoice) return;
     setRcChoice(optId);
@@ -252,7 +258,7 @@ export default function PracticePage() {
           </div>
 
           <div className="space-y-2">
-            {rc.options.map((opt) => {
+            {rcOptions.map((opt) => {
               const isChosen = rcChoice === opt.id;
               const isCorrect = opt.id === rc.correctOptionId;
               let cls = 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-well)]/60';

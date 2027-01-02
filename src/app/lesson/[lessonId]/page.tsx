@@ -18,6 +18,7 @@ export default async function LessonPage({
   }
   return (
     <LessonPlayer
+      key={resolved.lesson.id}
       lesson={resolved.lesson}
       unit={resolved.unit}
       nextLesson={resolved.nextLesson}

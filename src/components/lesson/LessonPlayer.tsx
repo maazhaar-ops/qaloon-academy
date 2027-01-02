@@ -25,6 +25,7 @@ import { GlossaryChips } from '@/components/aids/GlossaryPopover';
 import { HafsCompareCard } from './HafsCompareCard';
 import { VisualRuleWidgets } from './VisualRuleWidgets';
 import { InteractiveBaytCard } from '@/components/matn/InteractiveBaytCard';
+import { shuffleWithSeed } from '@/lib/quiz/shuffle';
 
 interface LessonPlayerProps {
   lesson: CourseLesson;
@@ -380,7 +381,9 @@ export function LessonPlayer({ lesson, unit, nextLesson }: LessonPlayerProps) {
           </div>
 
           <div className="mt-4 space-y-2.5">
-            {step.options.map((opt) => {
+            {shuffleWithSeed<
+              { id: string; label: string; arabic?: string; sublabel?: string }
+            >(step.options, `${lesson.id}:${step.id}`).map((opt) => {
               const isChosen = selectedOpt === opt.id;
               const isCorrect = opt.id === step.correctOptionId;
               const showResult = Boolean(selectedOpt);
@@ -409,12 +412,12 @@ export function LessonPlayer({ lesson, unit, nextLesson }: LessonPlayerProps) {
                       <div className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
                         {opt.label}
                       </div>
-                      {'arabic' in opt && opt.arabic && (
+                      {opt.arabic && (
                         <div dir="rtl" className="mt-1 font-arabic-uthmani text-xl" style={{ color: 'var(--accent-emerald)' }}>
                           {opt.arabic}
                         </div>
                       )}
-                      {'sublabel' in opt && opt.sublabel && (
+                      {opt.sublabel && (
                         <div className="mt-0.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
                           {opt.sublabel}
                         </div>
