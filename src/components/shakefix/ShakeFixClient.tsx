@@ -338,6 +338,8 @@ export function ShakeFixClient({
   const [shakeEnabled, setShakeEnabled] = useState(true);
   const [showFloatingBtn, setShowFloatingBtn] = useState(false);
   const [runtimeKey, setRuntimeKey] = useState(projectKey || '');
+  const [pendingText, setPendingText] = useState<{ x: number; y: number } | null>(null);
+  const [textDraft, setTextDraft] = useState('');
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const undoStackRef = useRef<ImageData[]>([]);
@@ -646,6 +648,35 @@ export function ShakeFixClient({
     };
   };
 
+  const pushUndo = (imgData: ImageData) => {
+    undoStackRef.current.push(imgData);
+    if (undoStackRef.current.length > 15) {
+      undoStackRef.current.shift();
+    }
+  };
+
+  const commitInlineText = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    const label = textDraft.trim();
+    if (canvas && ctx && pendingText && label) {
+      pushUndo(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      const fontSize = Math.max(18, Math.round(canvas.width / 32));
+      ctx.font = `bold ${fontSize}px sans-serif`;
+      const w = ctx.measureText(label).width;
+      const padX = 8;
+      const boxH = Math.round(fontSize * 1.45);
+      const drawX = Math.max(padX, Math.min(canvas.width - w - padX * 2, pendingText.x));
+      const drawY = Math.max(boxH, Math.min(canvas.height - 8, pendingText.y));
+      ctx.fillStyle = color;
+      ctx.fillRect(drawX - padX, drawY - fontSize - 4, w + padX * 2, boxH);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(label, drawX, drawY);
+    }
+    setPendingText(null);
+    setTextDraft('');
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
@@ -653,16 +684,8 @@ export function ShakeFixClient({
     const { x, y } = getPos(e);
 
     if (tool === 'text') {
-      const text = window.prompt('Label text:');
-      if (text?.trim()) {
-        undoStackRef.current.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-        ctx.font = `bold ${Math.max(18, Math.round(canvas.width / 32))}px sans-serif`;
-        const w = ctx.measureText(text.trim()).width;
-        ctx.fillStyle = color;
-        ctx.fillRect(x - 6, y - 24, w + 12, 32);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(text.trim(), x, y);
-      }
+      setPendingText({ x, y });
+      setTextDraft('');
       return;
     }
 
@@ -671,7 +694,7 @@ export function ShakeFixClient({
     startRef.current = { x, y };
     const snap = ctx.getImageData(0, 0, canvas.width, canvas.height);
     snapRef.current = snap;
-    undoStackRef.current.push(snap);
+    pushUndo(snap);
 
     if (tool === 'draw') {
       ctx.beginPath();
@@ -931,6 +954,45 @@ export function ShakeFixClient({
                     </button>
                   </div>
                 </div>
+
+                {pendingText && (
+                  <div className="flex items-center gap-1.5 rounded-xl bg-stone-800 p-1.5">
+                    <input
+                      autoFocus
+                      value={textDraft}
+                      onChange={(e) => setTextDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          commitInlineText();
+                        } else if (e.key === 'Escape') {
+                          setPendingText(null);
+                          setTextDraft('');
+                        }
+                      }}
+                      placeholder="Type label text..."
+                      maxLength={80}
+                      className="min-w-0 flex-1 rounded-lg border border-stone-600 bg-stone-900 px-2.5 py-1.5 text-xs text-white placeholder-stone-400 focus:border-white focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={commitInlineText}
+                      className="rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-zinc-900"
+                    >
+                      Add
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingText(null);
+                        setTextDraft('');
+                      }}
+                      className="rounded-lg px-2 py-1.5 text-[11px] font-semibold text-stone-300 hover:bg-stone-700"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
 
                 <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-1">
                   <canvas
