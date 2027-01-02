@@ -5,10 +5,11 @@ import { useCourseStore } from '@/store/use-course-store';
 import { ShakeFixClient } from './ShakeFixClient';
 
 const DEFAULT_SHAKEFIX_URL = 'https://shakefix-app.cloud.run';
+const DEFAULT_SHAKEFIX_KEY = 'sf_live_CDsCr0CFtuZq9Mfs1b8EXEnO';
 
 export function AcademyShakeFix() {
   const endpoint = process.env.NEXT_PUBLIC_SHAKEFIX_URL || DEFAULT_SHAKEFIX_URL;
-  const projectKey = process.env.NEXT_PUBLIC_SHAKEFIX_KEY || '';
+  const projectKey = process.env.NEXT_PUBLIC_SHAKEFIX_KEY || DEFAULT_SHAKEFIX_KEY;
 
   const getContext = useCallback(() => {
     const state = useCourseStore.getState();
