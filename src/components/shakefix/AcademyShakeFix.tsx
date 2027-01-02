@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { useCourseStore } from '@/store/use-course-store';
 import { ShakeFixClient } from './ShakeFixClient';
 
-const DEFAULT_SHAKEFIX_URL = 'https://shakefix-894416308273.europe-west2.run.app';
+const DEFAULT_SHAKEFIX_URL = 'https://shakefix-app.cloud.run';
 
 export function AcademyShakeFix() {
   const endpoint = process.env.NEXT_PUBLIC_SHAKEFIX_URL || DEFAULT_SHAKEFIX_URL;
